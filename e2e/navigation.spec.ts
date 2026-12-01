@@ -103,8 +103,9 @@ test('keeps the global money action above mobile form controls', async ({
     await capture.getByRole('textbox', { name: 'Note', exact: true }).fill('Pointer overlap')
     await capture.getByRole('button', { name: 'Food', exact: true }).click()
     await capture.getByRole('button', { name: 'Save and close' }).click()
-    await expect(owner.getByRole('status')).toContainText('Expense recorded')
-    await owner.getByRole('status').click()
+    const recorded = owner.getByRole('status').filter({ hasText: 'Expense recorded' })
+    await expect(recorded).toBeVisible()
+    await expect(recorded).toBeHidden()
 
     const select = owner.getByLabel('Link Pointer Manual to friend')
     await select.selectOption({ label: 'Pointer Target' })

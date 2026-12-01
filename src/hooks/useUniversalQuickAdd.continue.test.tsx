@@ -16,8 +16,35 @@ const shared:ResolvedMoneyContext={ref:{kind:'space',spaceId:'trip',spaceType:'t
 let quick:ReturnType<typeof useUniversalQuickAdd>
 function Capture(){const value=useUniversalQuickAdd();useEffect(()=>{quick=value},[value]);return null}
 beforeEach(()=>{localStorage.clear();vi.clearAllMocks();mocks.save.mockResolvedValue({ok:true,saveState:'recorded'});mocks.resolve.mockImplementation(async({ref}:{ref:ResolvedMoneyContext['ref']})=>({ref,currentParticipantId:'self',defaultCurrency:'MYR',availableParticipants:ref.kind==='personal'?[self]:[self,friend]}));render(<MemoryRouter><UniversalQuickAddProvider identityKey="u"><Capture/></UniversalQuickAddProvider></MemoryRouter>)})
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 describe('Quick Add save lifecycle',()=>{
+ it('keeps a fresh success visible for 850 ms and leaves actionable feedback available', async () => {
+  vi.useFakeTimers()
+  const openDraft = () => act(() => {
+    quick.open({ entryPoint: 'global', context: shared })
+    quick.updateValues({ amount: '44' })
+  })
+
+  openDraft()
+  await act(async () => { await quick.submit({ beforeClose: async () => {
+    expect(quick.feedback).toBeNull()
+  } }) })
+  expect(quick.feedback?.kind).toBe('recorded')
+  act(() => vi.advanceTimersByTime(849))
+  expect(quick.feedback?.kind).toBe('recorded')
+  act(() => vi.advanceTimersByTime(1))
+  expect(quick.feedback).toBeNull()
+
+  mocks.save.mockResolvedValueOnce({ ok: true, saveState: 'pending-sync' })
+  openDraft()
+  await act(async () => { await quick.submit() })
+  act(() => vi.advanceTimersByTime(2000))
+  expect(quick.feedback?.kind).toBe('pending-sync')
+ })
+
  it('gives a manually changed ledger a separate request without invalidating the source draft',async()=>{
   act(()=>{quick.open({entryPoint:'global',context:shared,followPageContext:true});quick.updateValues({amount:'44'})})
   const tripRequest=quick.session!.clientRequestId
