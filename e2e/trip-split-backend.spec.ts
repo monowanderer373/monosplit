@@ -19,7 +19,32 @@ test('nonfriend Travel capture, payer-only correction, explicit friend consent a
   const page=bb.page;await page.getByRole('button',{name:'Travel',exact:true}).click();await expect(page.locator('.tw-title-line h2')).toContainText('Trip complete consumers');await page.getByRole('button',{name:'Quick add expense',exact:true}).click()
   const quick=page.getByRole('dialog',{name:'Quick Add',exact:true});await expect(quick.getByTestId('quick-add-ledger')).toContainText('Trip complete consumers');await quick.getByRole('button',{name:'Food',exact:true}).click();await enterQuickAmount(quick,'1000');await quick.getByRole('button',{name:'Split expense',exact:true}).click()
   const split=page.getByRole('dialog',{name:'Split expense',exact:true});await expect(split.getByRole('checkbox',{name:'You',exact:true})).toBeChecked();await expect(split.getByRole('checkbox',{name:a.displayName,exact:true})).not.toBeChecked();await expect(split.getByRole('checkbox',{name:c.displayName,exact:true})).not.toBeChecked()
-  await split.getByRole('checkbox',{name:a.displayName,exact:true}).check();await split.getByRole('checkbox',{name:'You',exact:true}).click();await split.getByRole('button',{name:'Change consumers',exact:true}).click();await split.getByRole('button',{name:'Apply split',exact:true}).click();const savedResponse=page.waitForResponse(response=>response.request().method()==='POST'&&response.url().endsWith('/rpc/create_trip_expense_editor'));await quick.getByRole('button',{name:'Save and close',exact:true}).click();const saved=await savedResponse;const savedBody=await saved.json();expect(saved.ok(),JSON.stringify({stage:'native_trip_capture',code:savedBody.code??null,reason:savedBody.message??null})).toBe(true);await expect(quick).toHaveCount(0)
+  await split.getByRole('checkbox', { name: a.displayName, exact: true }).check()
+  await split.getByRole('checkbox', { name: 'You', exact: true }).click()
+  await split.getByRole('button', { name: 'Change consumers', exact: true }).click()
+  await split.getByRole('button', { name: 'Apply split', exact: true }).click()
+
+  // Simulate a delayed JS timer while leaving CSS animations on the browser's clock.
+  await page.evaluate(() => {
+    const originalSetTimeout = window.setTimeout
+    window.setTimeout = (handler, delay, ...args) => {
+      if (delay === 850) window.setTimeout = originalSetTimeout
+      return originalSetTimeout.call(window, handler, delay === 850 ? 5000 : delay, ...args)
+    }
+  })
+  const recorded = page.getByText('Expense recorded', { exact: true })
+  const savedResponse = page.waitForResponse(response =>
+    response.request().method() === 'POST' && response.url().endsWith('/rpc/create_trip_expense_editor'),
+  )
+  await Promise.all([
+    expect(recorded).toBeVisible(),
+    quick.getByRole('button', { name: 'Save and close', exact: true }).click(),
+  ])
+  await expect(recorded).toHaveCount(0, { timeout: 2000 })
+  const saved = await savedResponse
+  const savedBody = await saved.json()
+  expect(saved.ok(), JSON.stringify({ stage: 'native_trip_capture', code: savedBody.code ?? null, reason: savedBody.message ?? null })).toBe(true)
+  await expect(quick).toHaveCount(0)
   const{data:original,error}=await ac.from('expenses').select('id,version').eq('space_id',sid).single();if(error)throw Error('native_trip_expense_read:'+error.code)
   const{data:parts}=await ac.from('expense_participations').select('id,participant_id').eq('expense_id',original.id)
   const{data:shares}=await ac.from('expense_shares').select('expense_participation_id,amount_minor').eq('expense_id',original.id)

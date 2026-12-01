@@ -1,5 +1,10 @@
 # Tabby Tally project status
 
+## 2026-12-01 — Recorded notice follow-up
+- PR #68 reached Production at `744beb1`. Honor confirmed the Split layout improvement and still showed a persistent recorded notice. The exact device behavior remains under verification.
+- This follow-up gives only the recorded notice a browser CSS visibility deadline of 850 ms alongside state cleanup. Lint, build and 946 unit tests passed. Five browser cases passed, including a real isolated Trip save with the JS timer deferred for five seconds.
+- Repeat a saved test expense on the new Staging Preview with Honor. No schema work is required.
+
 ## 2026-12-01 — Quick Add mobile follow-up
 - Honor Magic 7 Pro staging feedback led to a separately scrollable Split member list and compact totals above the keyboard. Quick Add's recorded confirmation now clears after 850 ms.
 - UI commit `c38e5cb` passed 946 unit tests, lint, build, 33 focused Chromium cases and three navigation cases with isolated Supabase. The release branch also pins React Router 7.18.7 in the lockfile and passes the production npm audit. GitHub Quality and the new live deployment are tracked on the release PR.

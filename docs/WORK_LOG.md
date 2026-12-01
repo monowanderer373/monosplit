@@ -1025,3 +1025,7 @@ ZIP received2026-10-24: extracted at /workspace/verification/quick-add-v3-2026-1
 ### 2026-12-01 — Honor Quick Add follow-up
 - Branch `fix/quick-add-mobile-feedback` starts at PR #66. The short Split viewport keeps the active amount row, neighboring member controls and Apply usable. Only successful recorded feedback auto-dismisses. An isolated 290 px viewport touch case, draft/Back cases and recorded-feedback timer/real local save checks passed before the lockfile refresh.
 - A fresh lockfile install and production audit passed with React Router 7.18.7. The user authorized release through GitHub and the existing Vercel Production project. Use the release PR for CI and deployment evidence, then repeat the staging test on Honor.
+
+### 2026-12-01 — Recorded notice after the Honor retest
+- The Honor retest passed full-screen Split but reported persistent recorded feedback after PR #68. Hosted assets expose the existing timer and the device cause has yet to be independently reproduced.
+- Branch `fix/dismiss-recorded-quick-add` adds an 850 ms CSS deadline and keys it to the saved request. Local isolated Trip capture still committed exactly once and removed its recorded notice even with the JS timer delayed. Physical retest is pending.
