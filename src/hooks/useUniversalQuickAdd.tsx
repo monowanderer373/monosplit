@@ -646,6 +646,7 @@ export function UniversalQuickAddProvider({
       return { ok: false, error: 'recurring_pending' }
     }
     const saveState = result.saveState ?? 'recorded'
+    if (saveState !== 'recorded') setFeedback({ kind: saveState })
     writeQuickDraft(identityKey, null, context.ref)
     if (options?.continueAdding && active.captureSource === 'manual' ) {
       const personal = context.availableParticipants.find(p => p.id === context.currentParticipantId)!
@@ -671,7 +672,7 @@ export function UniversalQuickAddProvider({
       installSession(null)
       callbacksRef.current = {}
     }
-    setFeedback({ kind: saveState })
+    if (saveState === 'recorded') setFeedback({ kind: 'recorded' })
     return { ...result, saveState }
     } finally { submittingRef.current = false }
   }, [history, identityKey, installSession, ledger.saveDraft, resolveRef])

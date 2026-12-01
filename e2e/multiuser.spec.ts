@@ -269,7 +269,9 @@ test.describe('local relational multi-user journey', () => {
     await quickAdd.getByRole('textbox', { name: 'Note', exact: true }).fill('Offline once')
     await quickAdd.getByRole('button', { name: 'Food', exact: true }).click()
     await quickAdd.getByRole('button', { name: 'Save and close' }).click()
-    await expect(owner.getByRole('status')).toHaveText('Saved on this device · pending sync')
+    await expect(owner.getByRole('status').and(
+      owner.getByText('Saved on this device · pending sync', { exact: true }),
+    )).toBeVisible()
     const offlineExpense = owner.getByRole('article').filter({ hasText: 'Offline once' })
     await expect(
       offlineExpense.getByText('Pending locally · Not yet synced', { exact: true }),
