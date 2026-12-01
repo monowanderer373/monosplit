@@ -3,6 +3,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useRef,
   useState,
   type ReactNode,
@@ -123,6 +124,13 @@ export function UniversalQuickAddProvider({
   const sessionRef = useRef<UniversalQuickAddSession | null>(null)
   const callbacksRef = useRef<SessionCallbacks>({})
   const [feedback, setFeedback] = useState<SaveFeedbackState | null>(null)
+  useEffect(() => {
+    if (feedback?.kind !== 'recorded') return
+    const timer = window.setTimeout(() => {
+      setFeedback(current => current === feedback ? null : current)
+    }, 850)
+    return () => window.clearTimeout(timer)
+  }, [feedback])
   const [resolving, setResolving] = useState(false)
   const [contextError, setContextError] = useState(false)
   const [pendingSwitch, setPendingSwitch] = useState<MoneyContextRef | null>(null)
@@ -638,7 +646,7 @@ export function UniversalQuickAddProvider({
       return { ok: false, error: 'recurring_pending' }
     }
     const saveState = result.saveState ?? 'recorded'
-    setFeedback({ kind: saveState })
+    if (saveState !== 'recorded') setFeedback({ kind: saveState })
     writeQuickDraft(identityKey, null, context.ref)
     if (options?.continueAdding && active.captureSource === 'manual' ) {
       const personal = context.availableParticipants.find(p => p.id === context.currentParticipantId)!
@@ -664,6 +672,7 @@ export function UniversalQuickAddProvider({
       installSession(null)
       callbacksRef.current = {}
     }
+    if (saveState === 'recorded') setFeedback({ kind: 'recorded' })
     return { ...result, saveState }
     } finally { submittingRef.current = false }
   }, [history, identityKey, installSession, ledger.saveDraft, resolveRef])

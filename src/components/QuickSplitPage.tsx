@@ -32,7 +32,37 @@ function Page({title,label,backLabel,onBack,children,navigation}:Props&{navigati
  useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current)},[])
  useEffect(()=>{
   const viewport=window.visualViewport;let frame=0
-  const resize=()=>{const node=dialog.current;if(!node)return;node.dataset.short=String((viewport?.height??window.innerHeight)<=520);node.style.setProperty('--split-height',`${viewport?.height??window.innerHeight}px`);node.style.setProperty('--split-top',`${viewport?.offsetTop??0}px`);const input=document.activeElement;if(input instanceof HTMLElement&&node.contains(input)&&input.matches('input,select')){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>input.scrollIntoView({block:'nearest'}))}}
+  const resize = () => {
+   const node = dialog.current
+   if (!node) return
+   const height = viewport?.height ?? window.innerHeight
+   const short = height <= 520
+   node.dataset.short = String(short)
+   node.style.setProperty('--split-height', `${height}px`)
+   node.style.setProperty('--split-top', `${viewport?.offsetTop ?? 0}px`)
+
+   cancelAnimationFrame(frame)
+   const input = document.activeElement
+   if (!(input instanceof HTMLElement) || !node.contains(input) || !input.matches('input,select')) return
+   const scrollArea = input.closest<HTMLElement>('.qa-split-scroll')
+   if (!short || !scrollArea) {
+    frame = requestAnimationFrame(() => input.scrollIntoView({ block: 'nearest' }))
+    return
+   }
+
+   // Keep the active row visible without scrolling the page behind the dialog.
+   frame = requestAnimationFrame(() => {
+    if (document.activeElement !== input) return
+    const row = input.closest('.qa-split-person') ?? input
+    const bounds = row.getBoundingClientRect()
+    const area = scrollArea.getBoundingClientRect()
+    const padding = 8
+    if (bounds.bottom > area.bottom - padding || bounds.top < area.top + padding) {
+     // Aim near the top to leave room for the following member rows.
+     scrollArea.scrollTop += bounds.top - area.top - padding
+    }
+   })
+  }
   resize();viewport?.addEventListener('resize',resize);viewport?.addEventListener('scroll',resize);window.addEventListener('resize',resize)
   return()=>{cancelAnimationFrame(frame);viewport?.removeEventListener('resize',resize);viewport?.removeEventListener('scroll',resize);window.removeEventListener('resize',resize)}
  },[dialog])

@@ -1,5 +1,10 @@
 # Tabby Tally project status
 
+## 2026-12-01 — Quick Add mobile follow-up
+- Honor Magic 7 Pro staging feedback led to a separately scrollable Split member list and compact totals above the keyboard. Quick Add's recorded confirmation now clears after 850 ms.
+- UI commit `c38e5cb` passed 946 unit tests, lint, build, 33 focused Chromium cases and three navigation cases with isolated Supabase. The release branch also pins React Router 7.18.7 in the lockfile and passes the production npm audit. GitHub Quality and the new live deployment are tracked on the release PR.
+- Repeat the keyboard and recorded-confirmation checks on Honor using Staging after the Preview update. No migration is required.
+
 ## 2026-11-20 — Final Trip statement
 - Added a Final statement entry below My spending, with shared bill totals in original currencies, all outstanding payment directions, and per-member pay/collect totals. The statement uses the latest posted custom repayment quote when present, otherwise the current system quote. It is read-only and available only to active Trip members.
 - Local build, ESLint and 17 Contra tests passed. Four database assertions cover posted custom rate selection, ordinary-member visibility, anonymous ACL and nonmember denial. Production deployment and browser verification are pending.
