@@ -1,0 +1,9 @@
+.quick-add-recorded-feedback {
+  animation-name: quick-add-hide-recorded;
+  animation-timing-function: step-end;
+  animation-fill-mode: forwards;
+}
+
+@keyframes quick-add-hide-recorded {
+  to { visibility: hidden; }
+}

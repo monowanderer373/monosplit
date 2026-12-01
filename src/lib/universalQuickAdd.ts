@@ -72,6 +72,8 @@ export type CreateQuickAddSessionInput = Readonly<{
   participantOrder?: string[]
 }>
 
+export const QUICK_ADD_RECORDED_FEEDBACK_MS = 850
+
 export type SaveFeedbackState =
   | Readonly<{ kind: 'recorded' }>
   | Readonly<{ kind: 'awaiting-confirmation' }>

@@ -9,12 +9,13 @@ import {
 import { useT } from '../lib/i18n'
 import { useStore } from '../store/useStore'
 import { resolveRouteMoneyContext } from '../lib/moneyContext'
-import { saveFeedbackLabel } from '../lib/universalQuickAdd'
+import { QUICK_ADD_RECORDED_FEEDBACK_MS, saveFeedbackLabel } from '../lib/universalQuickAdd'
 import BottomNavigation from './BottomNavigation'
 import GlobalMoneyAction from './GlobalMoneyAction'
 import GlobalMoneyActionHost from './GlobalMoneyActionHost'
 import {pendingTripEdit} from '../lib/tripEditorRecovery'
 import {useAccessibleDialog} from '../hooks/useAccessibleDialog'
+import './quick-add-feedback.css'
 const RestoredTripExpenseEditor=lazy(()=>import('./travel/UnifiedTripExpenseEditor').then(module=>({default:module.RestoredTripExpenseEditor})))
 
 function RecoveringTripEditor(){
@@ -52,6 +53,7 @@ function ShellContents() {
   },[location,navigate,authUser?.participantId])
   const directQuickAddArmed = useRef(false)
   const quickAdd = useUniversalQuickAdd()
+  const recordedFeedback = quickAdd.feedback?.kind === 'recorded' ? quickAdd.feedback : null
 
   const personalContext = useMemo(() => authUser?.participantId
     ? ({
@@ -157,9 +159,12 @@ function ShellContents() {
       {restoringEditor&&restoringEditor.owner===authUser?.participantId?<Suspense fallback={<RecoveringTripEditor/>}><RestoredTripExpenseEditor key={restoringEditor.owner+':'+restoringEditor.id} expenseId={restoringEditor.id} onExit={()=>setRestoringEditor(null)}/></Suspense>:null}
       {quickAdd.feedback ? (
         <div
-          className="fixed bottom-24 left-1/2 z-[120] -translate-x-1/2 rounded-full bg-[var(--ms-text)] px-4 py-3 text-sm font-bold text-[var(--ms-surface)] shadow-xl"
+          key={recordedFeedback?.requestId}
+          className={`fixed bottom-24 left-1/2 z-[120] -translate-x-1/2 rounded-full bg-[var(--ms-text)] px-4 py-3 text-sm font-bold text-[var(--ms-surface)] shadow-xl${recordedFeedback ? ' quick-add-recorded-feedback' : ''}`}
+          style={recordedFeedback ? { animationDuration: `${QUICK_ADD_RECORDED_FEEDBACK_MS}ms` } : undefined}
           role="status"
           onClick={quickAdd.clearFeedback}
+          onAnimationEnd={recordedFeedback ? quickAdd.clearFeedback : undefined}
         >
           {saveFeedbackLabel(quickAdd.feedback, t)}
         </div>

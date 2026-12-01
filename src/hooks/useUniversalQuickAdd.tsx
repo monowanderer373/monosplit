@@ -21,6 +21,7 @@ import { readQuickDraft, writeQuickDraft } from '../lib/quickDraft'
 import type { MoneyContextRef, RouteMoneyContext } from '../lib/moneyContext'
 import { resolveMoneyContext } from '../lib/moneyContextCatalog'
 import {
+  QUICK_ADD_RECORDED_FEEDBACK_MS,
   createUniversalQuickAddSession,
   orderTripContext,
   hasCustomContextConfiguration,
@@ -61,13 +62,16 @@ type OpenRequest = Readonly<{
 }>
 
 type SessionCallbacks = Pick<OpenRequest, 'onSave' | 'onSaved'>
+type DisplayedSaveFeedback =
+  | Readonly<{ kind: 'recorded'; requestId: string }>
+  | Exclude<SaveFeedbackState, { kind: 'recorded' }>
 
 type UniversalQuickAddContextValue = Readonly<{
   pageTarget: { pathname: string; target: RouteMoneyContext; ready: boolean } | null
   setPageTarget: (target: { pathname: string; target: RouteMoneyContext; ready: boolean } | null) => void
   action: MoneyActionState | null
   session: UniversalQuickAddSession | null
-  feedback: SaveFeedbackState | null
+  feedback: DisplayedSaveFeedback | null
   resolving: boolean
   contextError: boolean
   pendingSwitch: MoneyContextRef | null
@@ -123,12 +127,12 @@ export function UniversalQuickAddProvider({
   const [session, setSessionState] = useState<UniversalQuickAddSession | null>(null)
   const sessionRef = useRef<UniversalQuickAddSession | null>(null)
   const callbacksRef = useRef<SessionCallbacks>({})
-  const [feedback, setFeedback] = useState<SaveFeedbackState | null>(null)
+  const [feedback, setFeedback] = useState<DisplayedSaveFeedback | null>(null)
   useEffect(() => {
     if (feedback?.kind !== 'recorded') return
     const timer = window.setTimeout(() => {
       setFeedback(current => current === feedback ? null : current)
-    }, 850)
+    }, QUICK_ADD_RECORDED_FEEDBACK_MS)
     return () => window.clearTimeout(timer)
   }, [feedback])
   const [resolving, setResolving] = useState(false)
@@ -672,7 +676,7 @@ export function UniversalQuickAddProvider({
       installSession(null)
       callbacksRef.current = {}
     }
-    if (saveState === 'recorded') setFeedback({ kind: 'recorded' })
+    if (saveState === 'recorded') setFeedback({ kind: 'recorded', requestId: active.clientRequestId })
     return { ...result, saveState }
     } finally { submittingRef.current = false }
   }, [history, identityKey, installSession, ledger.saveDraft, resolveRef])
@@ -718,7 +722,7 @@ export function UniversalQuickAddProvider({
     commitInlineContext,
     submit,
     close,
-    clearFeedback: () => setFeedback(null),
+    clearFeedback: () => setFeedback(current => current === feedback ? null : current),
   }
 
   return (
