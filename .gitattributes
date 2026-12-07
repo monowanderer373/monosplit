@@ -1,0 +1,2 @@
+# Preserve the line endings used by migration function checksums.
+supabase/migrations/*.sql text eol=lf

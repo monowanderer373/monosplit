@@ -1,3 +1,7 @@
+## 2026-12-07 — Windows migration LF and Node 26 unit tests
+- Branch `fix/windows-node26-dev-fixes` from main `85decab`. `.gitattributes` requires `supabase/migrations/*.sql` to stay LF; the 45 files from the CRLF Windows checkout were rewritten and still match their committed LF blobs. `vitest.config.ts` passes `--no-webstorage` to worker processes on Node 26+ only, where the experimental `localStorage` global otherwise shadows jsdom storage and fails 220 unit tests. No application source, schema, dependency or lockfile change.
+- Local on Node v26.13.1: `npm test` 946 passed / 132 files, `npm run lint` passed, `npm run build` passed with 133 precache entries.
+
 ## 2026-11-05 — Final result-action and unavailable-reference guards
 
 ## 2026-11-20 — Final Trip statement
