@@ -1,5 +1,14 @@
 # Tabby Tally project status
 
+## 2026-12-08 — Ticket Stub Quick Add theme (local, not deployed)
+- Branch `feat/ticket-stub-quick-add`, commit `71961ad`; PR/CI/live deployment pending. Added the second user-selectable theme `ticket-stub` ("Ticket Stub") and kept `solid-vintage` ("Denim & Paper") unchanged. The theme picker is under Me → Preferences, persisted through the existing Zustand theme state.
+- Only Quick Add is restyled, via scoped `src/components/quick-add-ticket-stub.css` plus small conditional JSX in `UniversalQuickAddSheet.tsx`. The rest of the app keeps the Denim & Paper tokens; no global `--ms-*` overrides were added.
+- Ticket Stub Quick Add implements the approved direction: paper planner surface, centered amount, one What-for/description field, collapsed `Just me` Split row, People/Groups/Trips picker, Equal/Amounts/By item modes, bottom paper split slip, hybrid keypad tray (does not push the form; Amount/What-for stay visible), one centered Save action. Save & next is removed and the keypad continue gesture is disabled for this theme.
+- `QuickSplitPage.tsx` imports the same scoped stylesheet so the split flow keeps the paper-slip language. No schema, RLS, financial formula, settlement, correction or identity semantics changed.
+- Verification on Node v26.13.1: `npm test` 948 passed / 133 files; `npm run lint` passed; `npm run build` passed (133 precache entries). Added `src/lib/themes.test.ts` (2 tests) proving both theme ids resolve and unknown ids fall back to `solid-vintage`.
+- Not run: authenticated browser/device QA of the Ticket Stub theme; production deployment. The Vercel CLI token is invalid (`vercel whoami` returns 403), so the live project was not updated. Re-authenticate Vercel, deploy, then verify Quick Add at 320/390/430 and switch back to Denim & Paper to confirm isolation.
+- Other modules remain unapproved and unchanged. Next executable step after Vercel re-auth: deploy this working tree, select Ticket Stub in Me → Preferences, and run the authenticated Quick Add/split checks.
+
 ## 2026-12-01 — Recorded notice follow-up
 - PR #68 reached Production at `744beb1`. Honor confirmed the Split layout improvement and still showed a persistent recorded notice. The exact device behavior remains under verification.
 - This follow-up gives only the recorded notice a browser CSS visibility deadline of 850 ms alongside state cleanup. Lint, build and 946 unit tests passed. Five browser cases passed, including a real isolated Trip save with the JS timer deferred for five seconds.
