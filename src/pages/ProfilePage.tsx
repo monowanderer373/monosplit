@@ -3,6 +3,7 @@ import {useLocation,useNavigate,useNavigationType,useSearchParams} from 'react-r
 import {useAuth} from '../hooks/useAuth'
 import {useRouteScroll} from '../hooks/useRouteScroll'
 import {useT} from '../lib/i18n'
+import {THEMES} from '../lib/themes'
 import {authErrorKey,safeInternalRedirect} from '../lib/authUi'
 import {hasMeaningfulQuickDraft} from '../lib/quickDraft'
 import {useStore} from '../store/useStore'
@@ -21,6 +22,8 @@ function ProfileContents(){
  const t=useT(),navigate=useNavigate(),location=useLocation(),[params]=useSearchParams()
  const auth=useAuth(),{authUser,loading}=auth
  const lang=useStore(s=>s.lang),setLang=useStore(s=>s.setLang)
+ const themeId=useStore(s=>s.themeId),setThemeId=useStore(s=>s.setThemeId)
+ const activeTheme=THEMES.find(theme=>theme.id===themeId)??THEMES[0]
  const c=(en:string,zh:string)=>lang==='zh'?zh:en
  const navigationType=useNavigationType(),mainRef=useRef<HTMLElement>(null),previousPage=useRef('')
  useRouteScroll(!loading&&!!authUser,authUser?.id??'')
@@ -72,7 +75,7 @@ function ProfileContents(){
  {!page?<>
   <button data-me-route="details" className="me-profile" onClick={()=>go('details')}><span className="me-avatar">{initial}</span><span className="me-grow"><strong>{displayName}</strong><span className="me-row-sub">{emailLabel}</span></span><MeIcon name="chevron" size={18}/></button>
   {params.get('upgrade')==='preserve-session'&&authUser.isAnonymous?<MeNote><strong>{t('auth.profile.preserveTitle')}</strong><br/>{t('auth.profile.preserveHelp')}</MeNote>:null}
-  <MeSection title={c('Preferences','偏好设置')}><MeRow icon="globe" title={c('Language','语言')} value={lang==='zh'?'简体中文':'English'} onClick={()=>openModal('language')}/></MeSection>
+  <MeSection title={c('Preferences','偏好设置')}><MeRow icon="globe" title={c('Language','语言')} value={lang==='zh'?'简体中文':'English'} onClick={()=>openModal('language')}/><MeRow icon="palette" title={c('Theme','主题')} value={activeTheme.name} onClick={()=>openModal('theme')}/></MeSection>
   <MeSection title={c('Account','账户')}><MeRow route="security" icon="shield" title={c('Sign-in & security','登录与安全')} onClick={()=>{const redirect=safeInternalRedirect(params.get('redirect'));navigate('/profile/security'+(redirect?'?redirect='+encodeURIComponent(redirect):''),{state:{meParent:true}})}}/><MeRow route="privacy" icon="file" title={c('Privacy & data','隐私与数据')} onClick={()=>go('privacy')}/></MeSection>
   <MeSection title={c('Support','支持')}><MeRow route="help" icon="chat" title={c('Help & feedback','帮助与反馈')} onClick={()=>go('help')}/></MeSection>
   <MeSection title={c('Account actions','账户操作')}><MeRow route="fresh-start" icon="reset" title={c('Reset account','重新开始')} sub={c('Start a new personal ledger','开启新的个人账期')} onClick={()=>go('fresh-start')}/><MeRow icon="logout" title={t('auth.signOut')} onClick={requestSignOut}/></MeSection>
@@ -98,6 +101,16 @@ function ProfileContents(){
  </>}
  {error?<p className="me-error" role="alert">{error}</p>:null}{message?<p className="me-note" role="status">{message}</p>:null}
  <CenteredDialog open={modal==='language'} title={c('App language','应用语言')} closeLabel={c('Cancel','取消')} onClose={closeModal}><p className="me-help">{c('Choose display language','选择显示语言')}</p>{(['en','zh']as const).map(code=><button key={code} className="me-language" aria-pressed={lang===code} onClick={()=>{setLang(code);closeModal()}}><span>{code==='en'?'English':'简体中文'}</span>{lang===code?<MeIcon name="check"/>:null}</button>)}</CenteredDialog>
+ <CenteredDialog open={modal==='theme'} title={c('App theme','应用主题')} closeLabel={c('Cancel','取消')} onClose={closeModal}>
+  <p className="me-help">{c('Choose how Tabby Tally looks. Ticket Stub currently restyles Quick Add only; the rest of the app stays on Denim & Paper.','选择 Tabby Tally 的外观。Ticket Stub 目前只重做快速记账，其他页面仍使用 Denim & Paper。')}</p>
+  <div className="me-theme-list">
+   {THEMES.map(theme=><button key={theme.id} type="button" className="me-theme-option" aria-pressed={themeId===theme.id} onClick={()=>{setThemeId(theme.id);closeModal()}}>
+    <span className="me-theme-swatches" aria-hidden="true"><i style={{background:theme.preview.bg}}/><i style={{background:theme.preview.accent}}/><i style={{background:theme.preview.surface}}/></span>
+    <span className="me-grow"><strong>{theme.name}</strong><span className="me-row-sub">{theme.description}</span></span>
+    {themeId===theme.id?<MeIcon name="check"/>:null}
+   </button>)}
+  </div>
+ </CenteredDialog>
  <CenteredDialog open={modal==='signout'} title={c('Sign out?','退出登录？')} closeLabel={c('Cancel','取消')} onClose={closeModal}><p className="me-help">{authUser.isAnonymous?t('auth.profile.signOutWarningHelp'):c('There is unfinished local work or a Quick Add draft on this device. Keep this session to finish it, or sign out without submitting anything.','此设备存在尚未处理的本地操作或记账草稿。你可以保留会话先完成它，或不提交任何内容直接退出。')}</p><button className="me-primary" disabled={busy} onClick={signOut}>{authUser.isAnonymous?t('auth.profile.signOutAnyway'):c('Sign out anyway','仍然退出')}</button><button className="me-link" onClick={closeModal}>{c('Keep session','保留会话')}</button>{error?<p role="alert">{error}</p>:null}</CenteredDialog>
  </main>
 }

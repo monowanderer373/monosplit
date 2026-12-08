@@ -60,6 +60,30 @@ export const THEMES: ThemeDefinition[] = [
       '--ms-info-bg': '#E9F0F3',
     },
   },
+  {
+    id: 'ticket-stub',
+    name: 'Ticket Stub',
+    description: 'Cream ticket stock, cobalt ink and a coral stamp. Quick Add only for now.',
+    font: 'Instrument Sans',
+    preview: {
+      bg: '#F2EADF',
+      surface: '#FBF7EE',
+      accent: '#2647C8',
+      text: '#1A2340',
+      border: '#C9C2B4',
+      sketchLine: '#4A5470',
+    },
+    cssVars: {
+      '--ticket-paper': '#F2EADF',
+      '--ticket-paper-2': '#FBF7EE',
+      '--ticket-ink': '#1A2340',
+      '--ticket-cobalt': '#2647C8',
+      '--ticket-coral': '#E8735A',
+      '--ticket-mustard': '#E0AE3F',
+      '--ticket-sage': '#6F9A94',
+      '--ticket-line': 'rgba(26, 35, 64, 0.24)',
+    },
+  },
 ]
 
 export const DEFAULT_THEME_ID = 'solid-vintage'

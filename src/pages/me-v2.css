@@ -83,3 +83,12 @@
 #root .tt-me-v2 .ttsa-dialog-title h2{margin:0;min-width:0;overflow-wrap:anywhere}
 #root .tt-me-v2 .ttsa-icon-button{display:grid;place-items:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:10px;border:0;border-radius:12px;background:transparent;color:var(--me-blue)}
 #root .tt-me-v2 .ttsa-icon{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Theme picker — Ticket Stub is a scoped Quick Add theme for now. */
+#root .tt-me-v2 .me-theme-list{display:grid;gap:8px;margin-top:4px}
+#root .tt-me-v2 .me-theme-option{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;padding:10px;border:1px solid #d7d6d0;border-radius:14px;background:#fffefa;color:var(--me-ink);text-align:left}
+#root .tt-me-v2 .me-theme-option[aria-pressed="true"]{border-color:var(--me-blue);box-shadow:0 0 0 1px var(--me-blue)}
+#root .tt-me-v2 .me-theme-option strong{display:block;font-size:.9375rem;line-height:1.3}
+#root .tt-me-v2 .me-theme-swatches{display:flex;flex:none;align-items:center;padding-left:6px}
+#root .tt-me-v2 .me-theme-swatches i{display:block;width:21px;height:21px;margin-left:-6px;border:1px solid #00000024;border-radius:50%;box-shadow:0 0 0 1px #fff8}
+@media(max-width:360px){#root .tt-me-v2 .me-theme-swatches i{width:18px;height:18px}}

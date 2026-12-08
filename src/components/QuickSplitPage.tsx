@@ -3,6 +3,7 @@ import {createPortal} from 'react-dom'
 import {useInRouterContext,useLocation,useNavigate} from 'react-router-dom'
 import QuickIcon from './QuickIcon'
 import {useAccessibleDialog} from '../hooks/useAccessibleDialog'
+import './quick-add-ticket-stub.css'
 type Action=()=>void|boolean|Promise<void|boolean>
 type Props={title:string;label:string;backLabel:string;onBack:Action;children:(finish:(action:Action)=>void)=>ReactNode}
 type Navigation={popped:boolean;close:()=>void;restore:()=>void}
