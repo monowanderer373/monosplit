@@ -176,7 +176,7 @@ export default function UniversalQuickAddSheet({session,expenses,onUpdate,onComm
  const payment=useQuickPayment({draftKey:session.sessionId,accounts,parentId:selectedAccount?.parentAccountId??null,currency:values.currency,selfPaid,identity,offline,enabled:accountStatus==='ready',onPlan:fundingPlan=>onUpdate({fundingPlan})})
  const fundingValid=payment.valid
  const recommendation=useMemo(()=>values.categorySource==='USER'?'':values.categorySource==='SUGGESTED'?values.category:suggestQuickAddDescriptions({expenses,context:context.ref,limit:1}).find(s=>s.score>0)?.category??'',[expenses,context.ref,values.categorySource,values.category])
- const featuredCategories=categories===QUICK_CATEGORIES?['Food','Coffee','Drink','Groceries','Transport','Shopping','Bills','Home'].map(name=>categories.find(c=>c.name===name)!):categories.slice(0,8)
+ const featuredCategories=categories===QUICK_CATEGORIES?(ticketStub?['Food','Coffee','Drink','Groceries','Transport','Shopping','Bills','Home']:['Food','Coffee','Drink','Groceries','Transport','Shopping','Bills','Home','Travel','Health','Fun']).map(name=>categories.find(c=>c.name===name)!):categories.slice(0,ticketStub?8:11)
  if(currentCategory&&!featuredCategories.includes(currentCategory))featuredCategories[featuredCategories.length-1]=currentCategory
  const trip=context.ref.kind==='space'&&context.ref.spaceType==='trip'
  const keypad=(key:string)=>{

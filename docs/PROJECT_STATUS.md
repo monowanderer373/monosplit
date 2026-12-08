@@ -2,7 +2,7 @@
 
 ## 2026-12-08 — Ticket Stub Quick Add refinement v3 (local branch)
 - Branch `feat/ticket-stub-quick-add-refinement` from `46b9acc` on `main`. Refined only the Ticket Stub Quick Add: plain ledger caption + compact anchored dropdown, eight larger category stamps with an `All categories ›` link, two paper cards for Paid with/Split with, and a single fixed-height split slip for People/Groups/Trips with rewritten index tabs, total row, coral check rows and a footer. No schema, RLS, financial formula, settlement, identity or theme-selection change; Denim & Paper untouched.
-- Files: `src/components/quick-add-ticket-stub.css`, `src/components/UniversalQuickAddSheet.tsx` (featured categories 11 → 8), `src/components/QuickPeoplePicker.tsx` (optional People label kept, Groups/Trips footer caption added). Evidence: `.superdesign/design_iterations/app-quickadd-ticket-stub-harness-v3.html` plus four state screenshots.
+- Files: `src/components/quick-add-ticket-stub.css`, `src/components/UniversalQuickAddSheet.tsx` (Ticket Stub shows 8 categories; Denim & Paper keeps its original 11), `src/components/QuickPeoplePicker.tsx` (optional People label kept, Groups/Trips footer caption gated to Ticket Stub). Evidence: `.superdesign/design_iterations/app-quickadd-ticket-stub-harness-v3.html` plus four state screenshots.
 - Verification on Node v26.13.1: `npm test` 948 passed / 133 files; `npm run lint` passed; `npm run build` passed (133 precache entries). Authenticated browser/device QA and deployment not run yet. Next: CI on the branch, then authenticated 320/390/430 checks and production verification after merge.
 
 ## 2026-12-08 — Ticket Stub Quick Add theme (local, not deployed)
