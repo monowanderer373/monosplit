@@ -58,7 +58,9 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 /* Header + decorative masthead */
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-header {
   order: 1;
-  padding: 0 0 4px;
+  min-height: 36px;
+  padding: 0;
+  gap: 8px;
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-icon-button,
@@ -73,25 +75,62 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
   color: var(--ticket-ink);
 }
 
+/* Ledger trigger: plain caption + caret, no frame. */
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button {
   flex: 0 1 auto;
-  max-width: min(240px, 65vw);
+  max-width: min(210px, 64vw);
   margin-right: 0;
   margin-left: auto;
   min-height: 32px;
-  padding: 4px 9px;
-  border: 1px solid var(--ticket-line);
-  border-radius: 3px;
-  background: var(--ticket-paper-2);
+  padding: 0;
+  gap: 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--ticket-ink);
   font-family: var(--ticket-font-mono);
   font-size: 9px;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  justify-content: flex-end;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button > .qa-icon:first-child {
+  display: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button > .qa-icon:last-child {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  color: var(--ticket-ink-2);
+  transition: color 160ms ease;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button[aria-expanded="true"] > .qa-icon:last-child {
+  color: var(--ticket-coral-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ticket-coral-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button > span {
+  min-width: 0;
+  overflow: hidden;
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 9px;
+  letter-spacing: 0.08em;
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-ticket-masthead {
@@ -153,22 +192,337 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
   order: 5;
   flex: 0 0 auto;
   min-height: 0;
-  max-height: 178px;
+  max-height: 196px;
   margin: 8px 0 0;
-  overflow-y: auto;
+  overflow: hidden;
   scrollbar-width: none;
   mask-image: none;
 }
 
-html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot::-webkit-scrollbar {
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) {
+  display: block;
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: 196px;
+}
+
+/* Ledger picker: a small paper dropdown pinned to the ledger caption. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open {
+  position: absolute !important;
+  top: 57px !important;
+  right: 12px !important;
+  left: auto !important;
+  z-index: 60;
+  width: min(282px, calc(100% - 24px));
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: min(360px, 66dvh) !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 7px;
+  border: 1.5px solid var(--ticket-ink);
+  border-radius: 4px;
+  background: var(--ticket-paper-2);
+  box-shadow: 4px 5px 0 rgba(26, 35, 64, 0.14), 0 18px 34px rgba(26, 35, 64, 0.16);
+  overflow: visible;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  right: 21px;
+  width: 11px;
+  height: 11px;
+  background: var(--ticket-paper-2);
+  border-left: 1.5px solid var(--ticket-ink);
+  border-top: 1.5px solid var(--ticket-ink);
+  transform: rotate(45deg);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-picker {
+  position: static !important;
+  inset: auto !important;
+  width: 100%;
+  height: auto;
+  max-height: min(340px, 62dvh);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-type-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-type-tab {
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-tab-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 2px 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ticket-ink-2);
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-type-tab[aria-selected="true"] .qa-tab-face {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--ticket-coral);
+  color: var(--ticket-ink);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-search {
+  min-height: 30px;
+  flex: 0 0 auto;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-search::before {
+  top: 0;
+  bottom: 0;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-search-input {
+  height: 30px;
+  padding: 5px 8px 5px 25px;
+  border: 0;
+  background: transparent;
+  font-size: 9px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-search .qa-icon {
+  left: 8px;
+  width: 12px;
+  height: 12px;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-options-scroll {
+  min-height: 0;
+  max-height: 186px;
+  overflow-y: auto;
+  padding: 0;
+  scrollbar-width: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-options-scroll::-webkit-scrollbar {
   display: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option-grid {
+  grid-template-columns: 1fr;
+  gap: 3px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option {
+  min-height: 36px;
+  padding: 4px 7px;
+  gap: 7px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+  color: var(--ticket-ink);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ticket-line-2);
+  border-radius: 3px !important;
+  background: var(--ticket-paper-2);
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option input[type="checkbox"]:checked {
+  border-color: var(--ticket-coral);
+  background: var(--ticket-coral);
+  box-shadow: none;
+  animation: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option input[type="checkbox"]:checked::after {
+  content: '✓';
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option[aria-pressed="true"],
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option[data-selected="true"] {
+  border-color: var(--ticket-coral);
+  background: #fff8ec;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option-title {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option-meta {
+  font-size: 7.5px;
+  line-height: 1.2;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option > .qa-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--ticket-cobalt);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-selection-mark .qa-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--ticket-coral-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-selection-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ticket-coral);
+  border-radius: 50%;
+  background: var(--ticket-coral);
+  color: #fff;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-selection-mark .qa-icon {
+  width: 10px;
+  height: 10px;
+  color: #fff;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-avatar {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  font-size: 8px;
+  background: var(--ticket-cobalt-2);
+  color: #fff;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-picker-footer {
+  min-height: 34px;
+  flex: 0 0 auto;
+  padding-top: 5px;
+  border-top: 1px solid var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-commit-face {
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ticket-coral);
+  color: #fff;
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open :is(.qa-selected-count,.qa-recent-label,.qa-more-button) {
+  font-size: 8px;
+  line-height: 1.2;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-more-button {
+  min-height: 28px;
+  padding: 2px 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-impact {
+  margin: 0;
+  padding: 6px;
+  border: 1px dashed var(--ticket-line-2);
+  border-radius: 3px;
+  background: var(--ticket-paper);
+  font-size: 8.5px;
+  line-height: 1.4;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-impact p {
+  margin: 0 0 5px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-impact-actions {
+  display: flex;
+  gap: 4px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-impact-action {
+  flex: 1;
+  min-height: 28px;
+  padding: 4px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: transparent;
+  font-size: 8px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-empty-or-error {
+  margin: 4px 0;
+  font-size: 8.5px;
+  line-height: 1.4;
+  color: var(--ticket-ink-2);
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-entry-zone > .qa-context-row {
   order: 6;
   flex-direction: column;
-  gap: 0;
-  margin-top: 4px;
+  gap: 6px;
+  margin-top: 8px;
   border: 0;
 }
 
@@ -318,6 +672,9 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 
 /* Category stamps. */
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-categories {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   padding: 0;
   mask-image: none;
 }
@@ -335,70 +692,195 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-}
-
-html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category {
-  min-height: 38px;
-  height: auto;
-  padding: 5px 7px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: auto;
   gap: 6px;
+  align-content: start;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  padding: 5px 3px 4px;
   border: 1px solid var(--ticket-line);
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--ticket-paper-2);
-  box-shadow: 2px 2px 0 rgba(26, 35, 64, 0.06);
+  box-shadow: 2px 2px 0 rgba(26, 35, 64, 0.05);
   color: var(--ticket-ink);
-  font-size: 11px;
-  line-height: 1.15;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
-html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category svg {
-  width: 15px;
-  height: 15px;
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category:hover {
+  border-color: var(--ticket-line-2);
+  transform: translateY(-1px);
 }
 
-html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category[aria-pressed="true"],
-html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category.is-selected {
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category span {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category[aria-pressed="true"],
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category.is-selected {
   border-color: var(--ticket-coral);
   background: #fff8ec;
+  box-shadow: 2px 2px 0 rgba(232, 115, 90, 0.2);
   color: var(--ticket-coral-2);
 }
 
-html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-check {
-  color: var(--ticket-coral-2);
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category[aria-pressed="true"]::after,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(201, 84, 62, 0.45);
+  border-radius: 2px;
+  pointer-events: none;
 }
 
-/* Paid with / Split with rows. */
-html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-row button {
-  position: relative;
-  width: 100%;
-  min-height: 54px;
-  padding: 17px 3px 5px;
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category.is-suggested {
+  border-style: dashed;
+  border-color: var(--ticket-line-2) !important;
+  background: transparent !important;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category.is-suggested::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ticket-mustard);
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-check {
+  display: none !important;
+}
+
+/* “All categories” is a quiet full-width link under the eight stamps. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  height: 26px;
+  min-height: 26px;
+  max-height: 26px;
+  padding: 0;
+  gap: 5px;
   border: 0;
-  border-bottom: 1px solid var(--ticket-line);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  color: var(--ticket-ink-2);
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  justify-content: center;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more:hover {
+  transform: none;
+  border: 0;
+  background: transparent;
+  color: var(--ticket-coral-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more svg {
+  width: 12px;
+  height: 12px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more svg {
+  display: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more::after {
+  content: '›';
+  font-family: var(--ticket-font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ticket-coral-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more span {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Paid with / Split with rows: two paper cards. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-row button {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 58px;
+  margin: 0;
+  padding: 16px 10px 7px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 4px;
+  background: var(--ticket-paper-2);
+  box-shadow: 2px 2px 0 rgba(26, 35, 64, 0.05);
   color: var(--ticket-ink);
   text-align: left;
+  justify-content: flex-start;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-row button:hover {
+  border-color: var(--ticket-line-2);
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger::before,
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-trigger::before {
   position: absolute;
-  top: 2px;
-  left: 3px;
+  top: 4px;
+  left: 10px;
   font-family: var(--ticket-font-vintage);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ticket-ink);
+  color: var(--ticket-ink-2);
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger::before {
   content: 'Paid with';
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger:not(:has(small))::after {
+  content: '›';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-30%);
+  font-family: var(--ticket-font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ticket-ink-2);
+  pointer-events: none;
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-trigger::before {
@@ -412,13 +894,13 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger svg,
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-trigger svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   color: var(--ticket-cobalt);
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger > span > span {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -426,6 +908,8 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
   margin-left: auto;
   font-family: var(--ticket-font-mono);
   font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ticket-coral-2);
 }
 
@@ -436,8 +920,8 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-face {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   flex: none;
   overflow: hidden;
   border: 1px solid var(--ticket-line-2);
@@ -457,13 +941,21 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   flex: 1;
   min-width: 0;
   gap: 1px;
+  text-align: left;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-copy b,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-copy small {
+  align-self: flex-start;
+  text-align: left;
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-copy b {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.15;
   font-weight: 600;
   color: var(--ticket-ink);
@@ -479,6 +971,8 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-cta {
   margin-left: auto;
+  padding-left: 9px;
+  border-left: 1px dashed var(--ticket-line);
   font-family: var(--ticket-font-mono);
   font-size: 9px;
   font-weight: 700;
@@ -666,19 +1160,22 @@ html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa
   bottom: 0;
   transform: translateX(-50%);
   width: min(100%, 480px);
-  height: auto;
-  max-height: 88dvh;
+  height: min(72dvh, 620px) !important;
+  min-height: min(72dvh, 620px) !important;
+  max-height: min(72dvh, 620px) !important;
   margin: 0;
-  padding: 20px 16px max(16px, env(safe-area-inset-bottom));
+  padding: 24px 16px max(16px, env(safe-area-inset-bottom));
   border: 1.5px solid var(--ticket-ink);
   border-bottom: 0;
-  border-radius: 16px 16px 0 0;
+  border-radius: 14px 14px 0 0;
   background: var(--ticket-paper-2);
   color: var(--ticket-ink);
   box-shadow: 0 -22px 44px rgba(26, 35, 64, 0.28);
   font-family: var(--ticket-font-ui);
   animation: ticket-slip-up 240ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface::before {
@@ -695,9 +1192,28 @@ html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa
   pointer-events: none;
 }
 
+/* Grab handle for the bottom slip. */
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 38px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ticket-line-2);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 html[data-theme="ticket-stub"] #root .qa-split-page-surface > header {
-  min-height: 40px;
+  flex: 0 0 auto;
+  min-height: 34px;
+  width: 100%;
   max-width: none;
+  margin: 0 0 6px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--ticket-line);
   color: var(--ticket-ink);
 }
 
@@ -708,38 +1224,52 @@ html[data-theme="ticket-stub"] #root .qa-split-page-surface > header h2 {
 }
 
 html[data-theme="ticket-stub"] #root .qa-split-page-surface > header small {
-  color: var(--ticket-ink-2);
-  font-family: var(--ticket-font-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  display: none;
 }
 
 html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-icon-button {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
   border: 1px solid var(--ticket-line-2);
   border-radius: 50%;
   background: var(--ticket-paper);
   color: var(--ticket-ink);
 }
 
+/* Segments behave like three index tabs. */
 html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-segment {
-  border: 1px solid var(--ticket-line);
-  background: var(--ticket-paper);
-  border-radius: 3px;
-  padding: 3px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  border: 0;
+  border-bottom: 1px solid var(--ticket-line);
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
 }
 
 html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-segment button {
-  border-radius: 2px;
+  min-height: 30px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--ticket-ink-2);
   font-family: var(--ticket-font-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-segment button[aria-pressed="true"] {
-  background: var(--ticket-cobalt);
-  color: #fff;
+  background: transparent;
+  border-bottom-color: var(--ticket-coral);
+  color: var(--ticket-ink);
+  box-shadow: none;
 }
 
 html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-person,
@@ -764,11 +1294,12 @@ html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-avatar {
 
 html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-primary {
   background: var(--ticket-coral);
-  border-color: var(--ticket-coral);
+  border: 1px solid var(--ticket-coral-2);
   border-radius: 2px;
   color: #fff;
   font-family: var(--ticket-font-mono);
-  font-size: 10px;
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -780,6 +1311,307 @@ html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-total-row strong
 html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-footer {
   background: var(--ticket-paper-2);
   border-top-color: var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface > header {
+  flex: 0 0 auto;
+  min-height: 34px;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 6px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface > header h2 {
+  font-size: 18px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface > header small {
+  display: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-content {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-content > .qa-split-host {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface :is(.qa-people-picker, .qa-split-editor) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-header {
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 0 0 4px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-total-row {
+  min-height: 44px;
+  padding: 4px 0 8px;
+  margin: 0;
+  border-bottom: 1px dashed var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-total-row > div {
+  gap: 2px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-total-row small {
+  font-family: var(--ticket-font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-total-row strong {
+  font-family: var(--ticket-font-ui);
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-total-row > div:last-child > span {
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-total-row .qa-text-button {
+  min-height: 24px;
+  padding: 2px 0;
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-coral-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-segment {
+  min-height: 30px;
+  margin: 4px 0 6px;
+  padding: 0;
+  border-radius: 0;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-segment button {
+  min-height: 28px;
+  font-size: 8.5px;
+  border-radius: 0;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-header > input {
+  width: 100%;
+  min-height: 32px;
+  margin: 2px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+  color: var(--ticket-ink);
+  font-size: 9px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 0 6px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-person-choice {
+  min-height: 46px;
+  margin: 3px 0;
+  padding: 6px 8px;
+  gap: 8px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-person-choice .qa-avatar {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  flex: 0 0 26px;
+  font-size: 9px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-person-choice > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-person-choice[data-selected="true"] {
+  border-color: var(--ticket-coral);
+  background: #fff8ec;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface :is(.qa-person-choice, .qa-split-person) input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ticket-line-2);
+  border-radius: 3px !important;
+  background: var(--ticket-paper-2);
+  background-image: none;
+  box-shadow: none;
+  flex: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface :is(.qa-person-choice, .qa-split-person) input[type="checkbox"]:checked {
+  border-color: var(--ticket-coral);
+  background: var(--ticket-coral);
+  box-shadow: none;
+  animation: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface :is(.qa-person-choice, .qa-split-person) input[type="checkbox"]:checked::after {
+  content: '✓';
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-account-row {
+  min-height: 46px;
+  margin: 3px 0;
+  padding: 7px 9px;
+  border-radius: 3px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-account-row strong {
+  font-size: 11px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-account-row small {
+  font-size: 8px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-people-footer {
+  min-height: 38px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-people-footer > button {
+  min-height: 30px;
+  padding: 5px 12px;
+  font-size: 8px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-selected-count {
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-footer {
+  flex: 0 0 auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-footer .qa-panel-footer {
+  min-height: 42px;
+  margin: 6px 0 0;
+  background: var(--ticket-coral);
+  border-color: var(--ticket-coral-2);
+  font-size: 9px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-summary p {
+  margin: 3px 0;
+  font-size: 10px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-summary strong {
+  font-family: var(--ticket-font-mono);
+  font-size: 10px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-scroll {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-person {
+  min-height: 46px;
+  margin: 3px 0;
+  padding: 6px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-person label {
+  gap: 7px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-person .qa-avatar {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  font-size: 8px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-person input:not([type="checkbox"]) {
+  width: 78px;
+  min-height: 28px;
+  font-family: var(--ticket-font-mono);
+  font-size: 10px;
+  text-align: right;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-person strong {
+  font-family: var(--ticket-font-mono);
+  font-size: 9.5px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-person[data-selected="true"] {
+  border-color: var(--ticket-coral);
+  background: #fff8ec;
+}
+
+html[data-theme="ticket-stub"] #root .qa-split-page-surface :is(.qa-trip-select, .qa-consumer-warning, .qa-helper) {
+  font-size: 8.5px;
+  line-height: 1.4;
 }
 
 @keyframes ticket-slip-up {
@@ -808,4 +1640,442 @@ html[data-theme="ticket-stub"] #root .qa-split-page-surface .qa-split-footer {
     height: 46px;
     min-height: 46px;
   }
+}
+
+/* --------------------------------------------------------------------------
+ * Split slip refinements.
+ * These use the full portal path so they outrank the older panel rules.
+ * The slip keeps one fixed height for People, Groups and Trips.
+ * ------------------------------------------------------------------------ */
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface > header {
+  flex: 0 0 auto;
+  min-height: 34px;
+  margin: 0 0 6px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface > header h2 {
+  font-family: var(--ticket-font-vintage);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--ticket-ink);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface > header small {
+  display: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-icon-button {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  border: 1px solid var(--ticket-line-2);
+  border-radius: 50%;
+  background: var(--ticket-paper);
+  color: var(--ticket-ink);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-people-picker, .qa-split-editor) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-header {
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 0 0 4px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row {
+  min-height: 44px;
+  padding: 4px 0 8px;
+  margin: 0;
+  border-bottom: 1px dashed var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row > div {
+  gap: 2px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row small {
+  font-family: var(--ticket-font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row strong {
+  font-family: var(--ticket-font-ui);
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  color: var(--ticket-ink);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row > div:last-child > span {
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row .qa-text-button {
+  min-height: 24px;
+  padding: 2px 0;
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-coral-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  min-height: 34px;
+  margin: 4px 0 6px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ticket-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment button {
+  min-height: 32px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ticket-ink-2);
+  font-family: var(--ticket-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment button[aria-pressed="true"] {
+  background: transparent;
+  border-bottom-color: var(--ticket-coral);
+  color: var(--ticket-ink);
+  box-shadow: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-person-choice, .qa-account-row, .qa-split-person) {
+  min-height: 46px;
+  margin: 3px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+  color: var(--ticket-ink);
+  box-shadow: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-person-choice, .qa-split-person)[data-selected="true"] {
+  border-color: var(--ticket-coral);
+  background: #fff8ec;
+  box-shadow: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-person-choice .qa-avatar {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  flex: 0 0 26px;
+  font-size: 9px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-person-choice > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-person-choice, .qa-split-person) input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ticket-line-2);
+  border-radius: 3px !important;
+  background: var(--ticket-paper-2);
+  background-image: none;
+  box-shadow: none;
+  flex: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-person-choice, .qa-split-person) input[type="checkbox"]:checked {
+  border-color: var(--ticket-coral);
+  background: var(--ticket-coral);
+  box-shadow: none;
+  animation: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-person-choice, .qa-split-person) input[type="checkbox"]:checked::after {
+  content: '✓';
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-account-row strong {
+  font-size: 11px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-account-row small {
+  font-size: 8px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-avatar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background: var(--ticket-cobalt-2);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-primary {
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid var(--ticket-coral-2);
+  border-radius: 2px;
+  background: var(--ticket-coral);
+  color: #fff;
+  font-family: var(--ticket-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row > span {
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ticket-ink-2);
+  text-align: right;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 0 6px;
+  scrollbar-width: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-body::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-people-footer {
+  min-height: 38px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-people-footer > button {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 8.5px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-selected-count {
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-recent-label {
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-footer {
+  flex: 0 0 auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--ticket-line);
+  background: var(--ticket-paper-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-footer .qa-panel-footer {
+  min-height: 42px;
+  margin: 6px 0 0;
+  background: var(--ticket-coral);
+  border: 1px solid var(--ticket-coral-2);
+  border-radius: 2px;
+  color: #fff;
+  font-family: var(--ticket-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-summary p {
+  margin: 3px 0;
+  font-size: 10px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-summary strong {
+  font-family: var(--ticket-font-mono);
+  font-size: 10px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-scroll {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-person {
+  font-size: 10px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-person label {
+  gap: 7px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-person .qa-avatar {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  flex: 0 0 24px;
+  font-size: 8px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-person input:not([type="checkbox"]) {
+  width: 78px;
+  min-height: 28px;
+  font-family: var(--ticket-font-mono);
+  font-size: 10px;
+  text-align: right;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-person strong {
+  font-family: var(--ticket-font-mono);
+  font-size: 9.5px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-trip-select, .qa-consumer-warning, .qa-helper) {
+  font-size: 8.5px;
+  line-height: 1.4;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-header > input {
+  width: 100%;
+  min-height: 32px;
+  margin: 2px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+  color: var(--ticket-ink);
+  font-size: 9px;
+}
+
+/* Amounts / By item keep the paper language inside the same slip. */
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-items {
+  padding: 8px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 4px;
+  background: var(--ticket-paper);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-items h3 {
+  margin: 0 0 6px;
+  font-family: var(--ticket-font-vintage);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-item {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--ticket-line);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-item input:not([type="checkbox"]) {
+  min-height: 30px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+  font-size: 10px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-item-people {
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 8.5px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-items button.qa-primary {
+  background: var(--ticket-coral);
+  border: 1px solid var(--ticket-coral-2);
+  border-radius: 2px;
+  color: #fff;
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-two-buttons > button {
+  min-height: 30px;
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+  font-size: 9px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-stack > label {
+  font-family: var(--ticket-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ticket-ink-2);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-stack input {
+  border: 1px solid var(--ticket-line);
+  border-radius: 3px;
+  background: var(--ticket-paper-2);
+  font-size: 10px;
 }
