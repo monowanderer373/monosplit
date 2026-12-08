@@ -1,3 +1,9 @@
+## 2026-12-08 — Ticket Stub Quick Add theme (local)
+- Branch `feat/ticket-stub-quick-add`, commit `71961ad`; PR/CI/live deployment pending. Added `ticket-stub` ("Ticket Stub") as a second theme beside `solid-vintage` ("Denim & Paper"), selectable in Me → Preferences.
+- Quick Add only: `src/components/quick-add-ticket-stub.css` and conditional JSX in `UniversalQuickAddSheet.tsx` produce the paper planner, centered amount, single What-for description, collapsed Just me split row, People/Groups/Trips + Equal/Amounts/By item split slip, hybrid keypad tray, and one centered Save. Save & next removed; the Ticket Stub keypad continue gesture is disabled. `QuickSplitPage.tsx` imports the same scoped CSS.
+- Changed files: `src/lib/themes.ts`, `src/lib/themes.test.ts` (new), `src/pages/ProfilePage.tsx`, `src/pages/me-v2.css`, `src/components/me/MeIcon.tsx`, `src/components/UniversalQuickAddSheet.tsx`, `src/components/QuickSplitPage.tsx`, `src/components/quick-add-ticket-stub.css` (new). No schema/RLS/financial semantics changed.
+- Local on Node v26.13.1: `npm test` 948 passed / 133 files, `npm run lint` passed, `npm run build` passed (133 precache entries). Authenticated Ticket Stub browser/device QA not run. Vercel CLI token invalid (`vercel whoami` 403); live deployment not performed.
+
 ## 2026-12-07 — Windows migration LF and Node 26 unit tests
 - Branch `fix/windows-node26-dev-fixes` from main `85decab`. `.gitattributes` requires `supabase/migrations/*.sql` to stay LF; the 45 files from the CRLF Windows checkout were rewritten and still match their committed LF blobs. `vitest.config.ts` passes `--no-webstorage` to worker processes on Node 26+ only, where the experimental `localStorage` global otherwise shadows jsdom storage and fails 220 unit tests. No application source, schema, dependency or lockfile change.
 - Local on Node v26.13.1: `npm test` 946 passed / 132 files, `npm run lint` passed, `npm run build` passed with 133 precache entries.
