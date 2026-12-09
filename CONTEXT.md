@@ -112,6 +112,54 @@ idempotent database command can turn it into a Canonical Expense.
 A due Expense Draft generated once for a scheduled occurrence. It never creates
 a Canonical Expense without review and confirmation.
 
+## Retired legacy design (do not reintroduce)
+
+The former MonoSplit `groups` JSONB runtime was removed from the client. These
+rules used to live in five separate `.cursor/skills/monosplit-*` redirect skills;
+they are consolidated here so the behavioural rules stay in one place.
+
+**Identity and profiles.** `Group.people`, `Person.authUserId`, `PeopleTab` and
+group-local avatar editing no longer exist. `Participant` is the identity and
+financial record; account Participants link through `auth_user_id`, manual
+Participants are relational rows with `kind = manual`, and account profile
+updates belong in `user_profiles` plus the auth/profile flows. Never recreate
+group-local people arrays or legacy self-matching heuristics.
+
+**Permissions.** `groups`, `user_groups`, the group permission helpers and the
+group-page UI guards are obsolete. Space roles remain `owner`, `full_access` and
+`view`; membership lives in `space_members` and references a `Participant`.
+Owners manage membership and invites. Write authorization is enforced by
+relational RLS and command functions — UI guards are presentation only. Personal,
+Direct and Space visibility are separate relational policies. Do not
+reintroduce `Group`, `GroupMembership`, `Person` or JSONB permission helpers.
+Current sources of truth are `src/lib/spaceRepository.ts`, the relational command
+functions and ADR 0006.
+
+**Settlement.** `SettleTab`, `SettlePaySheet`, `settlementLedger`,
+`settlementCommands`, refund helpers and mutable split repayment flags are gone.
+Settlement on integer minor units only, derived from Canonical Expenses and
+accepted Settlement Allocations, with contexts and currencies kept separate.
+Never recreate floating-point balance math or settlement state inside expense
+shares.
+
+**Invites.** The old `/invite/:token`, `group_invite_links` and JSONB group
+hydration flow is obsolete; `/invite/:token` is now a data-free redirect. Current
+routes are `/space-invite/:token` for Space membership and `/friend-invite/:token`
+for friend relationships, both through relational command functions and
+`space_members`. Preserve anonymous Supabase auth so invited guests receive an
+account-backed Participant without reviving legacy membership code. Do not
+auto-join from `/group/:groupId`.
+
+**Database security.** Do not add client access to legacy `groups`,
+`user_groups` or `group_invite_links`. Secure Participants, Spaces, Space
+Members, Canonical Expenses, participations, contributions, shares and settlement
+tables with RLS through `auth.uid()` and the current Participant mapping; mutate
+financial state only through idempotent PostgreSQL command functions; avoid
+cross-policy recursion with narrowly scoped security-definer helpers; represent
+persisted money with integer minor units. Historical database cleanup is separate
+client work and needs explicit approval (see ADR 0006). Consult the current
+Supabase migrations before changing the relational model.
+
 ## Development status
 
 - Phase 1 — Navigation Foundation: complete
