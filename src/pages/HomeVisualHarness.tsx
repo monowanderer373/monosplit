@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import BottomNavigation from '../components/BottomNavigation'
 import ExpenseActionSheet from '../components/ExpenseActionSheet'
-import GlobalMoneyAction from '../components/GlobalMoneyAction'
 import HomeScreen from '../components/home/HomeScreen'
 import '../components/home/home.css'
 import {
@@ -297,8 +296,7 @@ export default function HomeVisualHarness() {
         </div>
       ) : null}
       <HarnessBody />
-      <BottomNavigation />
-      <GlobalMoneyAction onAdd={() => undefined} />
+      <BottomNavigation onQuickAdd={() => undefined} />
     </>
   )
 }

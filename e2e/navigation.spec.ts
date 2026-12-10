@@ -150,7 +150,7 @@ test('keeps the global money action above mobile form controls', async ({
     await split.getByRole('button', { name: 'Back to Quick Add' }).click()
     const modalHitTestEvidence = await collectHitTestEvidence(
       owner,
-      owner.getByTestId('global-money-action-layer').locator('button'),
+      owner.locator('.tt-nav .tt-add'),
       select,
     )
     expect(modalHitTestEvidence.hitTest.topIsGlobalAction).toBe(false)
@@ -192,7 +192,7 @@ async function collectHitTestEvidence(
     .locator('nav[aria-label="Primary navigation"]')
     .elementHandle()
   const layerHandle = await page
-    .getByTestId('global-money-action-layer')
+    .locator('.tt-nav-surface')
     .elementHandle()
   const mainHandle = await page.locator('main.ms-page').first().elementHandle()
   if (
