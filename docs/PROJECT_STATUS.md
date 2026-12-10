@@ -1,5 +1,14 @@
 # Tabby Tally project status
 
+## 2026-12-10 — Bottom navigation A + 2 and Quick Add refinements (published)
+
+- **Released.** PR #77 squash-merged to `main` at `bfb7822`. It contains the five-column A + 2 navigation rail with the paper Quick Add ticket and pull animation, the dismissible Ticket keypad with the new order and OK action, backdrop dismissal, and the content-sized Quick Add composition with the inline All Categories link and grouped Paid with / Split with card.
+- **PR checks.** Run `48529809356` passed all jobs: app 1m47s, database 4m05s, historical upgrade 3m42s, production-ui 7m41s, travel browser 5m34s, full browser 22m05s, collect/pay 4m10s, trip members 7m18s, plus the Vercel preview. The first run failed on the old `.tt-seal` / `global-money-action-layer` navigation expectations; the e2e expectations were updated in `846a70e` and the rerun is green.
+- **Main checks.** Run `48533769694` is fully green across all eight jobs.
+- **Published evidence.** Canonical `https://tabby-tally-monowanderer373s-projects.vercel.app/` returns 200. Production serves `/assets/index-B-m67x-6.css` (150,537 chars) and `/assets/index-BjCowC60.js`; the Quick Add code is in `/assets/AppShell-B5zWEXFf.css` (146,389 chars) and `/assets/AppShell-fyLjNGYv.js` (71,937 chars). The CSS contains `qa-keypad-grip`, `qa-keypad-ok`, `qa-categories-head`, `qa-categories-all`, `tt-ticket` and `tt-add`; the AppShell JS contains `Close keypad`, the grip drag label and the category header. `sw.js` precaches the new index and AppShell assets.
+- **Unchanged.** No financial calculation, RPC, schema, RLS, identity or settlement semantics changed. No production database work was performed.
+- **Remaining.** Physical Honor Magic 7 Pro gesture-bar and keyboard QA is still pending.
+
 ## 2026-12-10 — Bottom navigation A + 2 and Quick Add keypad (local, not deployed)
 
 - **Scope.** Rebuilt the bottom navigation from the supplied A + 2 handoff and reworked the Ticket Stub Quick Add keypad. No financial calculation, RPC, schema, RLS, identity or settlement semantics changed.
