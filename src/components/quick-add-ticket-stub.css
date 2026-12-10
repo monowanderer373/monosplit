@@ -33,7 +33,8 @@ html[data-theme="ticket-stub"] body > .qa-backdrop .qa-main.qa-stationery.tt-qa-
   --qa-border: var(--ticket-line);
   --qa-ink: var(--ticket-ink);
   width: min(100%, 480px);
-  height: min(94dvh, 940px);
+  height: auto;
+  max-height: min(94dvh, 940px);
   background: var(--ticket-paper);
   color: var(--ticket-ink);
   border: 1.5px solid var(--ticket-ink);
@@ -43,12 +44,23 @@ html[data-theme="ticket-stub"] body > .qa-backdrop .qa-main.qa-stationery.tt-qa-
   overflow: hidden;
 }
 
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3[data-ticket-keypad="open"],
+html[data-theme="ticket-stub"] body > .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3[data-ticket-keypad="open"] {
+  height: min(94dvh, 940px);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3[data-ticket-keypad="open"] > .qa-content {
+  height: 100%;
+  max-height: none;
+}
+
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-content {
   display: flex;
   flex-direction: column;
   gap: 0;
-  height: 100%;
-  padding: 14px 15px 12px;
+  height: auto;
+  max-height: calc(min(94dvh, 940px) - 3px);
+  padding: 14px 15px 16px;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
@@ -138,7 +150,8 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-ticket-masthead {
   order: 2;
-  padding: 8px 0 9px;
+  margin-top: 4px;
+  padding: 14px 0 14px;
   text-align: center;
   border-bottom: 1px solid var(--ticket-line);
 }
@@ -185,7 +198,7 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-entry-zone > .qa-receipt {
   order: 4;
-  margin: 7px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -196,7 +209,7 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
   flex: 0 0 auto;
   min-height: 0;
   max-height: 196px;
-  margin: 8px 0 0;
+  margin: 20px 0 0;
   overflow: hidden;
   scrollbar-width: none;
   mask-image: none;
@@ -523,10 +536,15 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-entry-zone > .qa-context-row {
   order: 6;
+  display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
-  border: 0;
+  gap: 0;
+  margin-top: 20px;
+  padding: 4px 12px 0;
+  border: 1px solid var(--ticket-line);
+  border-radius: 4px;
+  background: var(--ticket-paper-2);
+  box-shadow: 2px 2px 0 rgba(26, 35, 64, 0.05);
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-entry-zone > :is(.qa-calculated, .qa-helper, .qa-error) {
@@ -537,8 +555,8 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
   order: 9;
   display: flex;
   justify-content: center;
-  margin-top: auto;
-  padding: 12px 0 2px;
+  margin-top: 16px;
+  padding: 14px 0 2px;
   border-top: 1px solid var(--ticket-line);
 }
 
@@ -633,8 +651,8 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 /* What for — the single description field. */
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-note {
   display: block;
-  margin: 6px 0 0;
-  padding: 0 0 4px;
+  margin: 12px 0 0;
+  padding: 0 0 6px;
   border: 0;
   border-bottom: 1px solid var(--ticket-line);
   background: transparent;
@@ -683,9 +701,18 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-categories::before {
-  content: 'Category';
-  display: block;
-  margin-bottom: 4px;
+  content: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-categories-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-categories-head > span {
   font-family: var(--ticket-font-vintage);
   font-size: 10px;
   font-weight: 600;
@@ -694,10 +721,31 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
   color: var(--ticket-ink);
 }
 
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-categories-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ticket-coral-ink);
+  font-family: var(--ticket-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-categories-all span[aria-hidden] {
+  font-size: 12px;
+  line-height: 1;
+}
+
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: auto;
-  gap: 6px;
+  gap: 8px;
   align-content: start;
 }
 
@@ -840,27 +888,32 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
   position: relative;
   width: 100%;
   max-width: none;
-  min-height: 58px;
+  min-height: 62px;
   margin: 0;
-  padding: 16px 10px 7px;
-  border: 1px solid var(--ticket-line);
-  border-radius: 4px;
-  background: var(--ticket-paper-2);
-  box-shadow: 2px 2px 0 rgba(26, 35, 64, 0.05);
+  padding: 20px 0 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--ticket-ink);
   text-align: left;
   justify-content: flex-start;
 }
 
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-row button + button {
+  border-top: 1px dashed var(--ticket-line);
+}
+
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-row button:hover {
-  border-color: var(--ticket-line-2);
+  background: rgb(38 71 200 / 0.03);
+  border-color: var(--ticket-line);
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger::before,
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-trigger::before {
   position: absolute;
-  top: 4px;
-  left: 10px;
+  top: 5px;
+  left: 0;
   font-family: var(--ticket-font-vintage);
   font-size: 9.5px;
   font-weight: 600;
@@ -876,7 +929,7 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger:not(:has(small))::after {
   content: '›';
   position: absolute;
-  right: 10px;
+  right: 0;
   top: 50%;
   transform: translateY(-30%);
   font-family: var(--ticket-font-mono);
@@ -1044,15 +1097,52 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 50%;
+  content: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad-grip {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  height: 16px;
+  margin: -8px 0 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad-grip span {
   width: 34px;
   height: 3px;
   border-radius: 999px;
   background: var(--ticket-line-2);
-  transform: translateX(-50%);
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad.is-dragging {
+  transition: none;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad.is-dragging .qa-keypad-grip {
+  cursor: grabbing;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad-grip:focus-visible {
+  outline: 2px solid var(--ticket-cobalt);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad .qa-keypad-ok {
+  border-color: var(--ticket-coral-2);
+  background: var(--ticket-coral-soft);
+  color: var(--ticket-coral-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad .qa-keypad-ok:hover {
+  background: var(--ticket-coral);
+  color: #fff;
 }
 
 html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3[data-ticket-keypad="open"] .qa-keypad {
@@ -2342,6 +2432,8 @@ html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-c
     box-shadow: none;
   }
   html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 > .qa-content {
+    height: 100%;
+    max-height: none;
     padding-top: max(14px, env(safe-area-inset-top));
     padding-bottom: max(12px, env(safe-area-inset-bottom));
   }

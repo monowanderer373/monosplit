@@ -1136,7 +1136,7 @@ ZIP received2026-10-24: extracted at /workspace/verification/quick-add-v3-2026-1
 - Added `tt-auth` hooks to Login/Signup and ticket styling for the logo stamp and paper card. `themes.ts` description updated; `DESIGN.md` records the whole-app scope and token map.
 - Verification: `npm test` 950 passed / 134 files, `npm run lint` passed, `npm run build` passed (133 precache entries). Screenshots at 320/390/430 cover Home daily/compact/travel, notices, login and unauthenticated shells. Authenticated page interiors and physical-device QA remain unverified; nothing was committed, deployed or changed in production.
 
-### 2026-12-10 — Ticket Stub travel mode deep pass
+### 2026-12-10 ï¿½ Ticket Stub travel mode deep pass
 - Reviewed TripLedger, TravelUI, TripMoneyCard, TripExpenseList, SettlementPanel, CreatorSettlementEntry, TripFinalStatement and UnifiedTripExpenseEditor against the Ticket Stub reference, then added a dedicated travel section to `src/ticket-stub-theme.css`.
 - Home travel: ticket trip label (removed the leather texture strip), ticket density switch, compact money card with ledger rows and a smaller RATES disclosure whose hit area stays 44px via a pseudo-element.
 - Trip workspace: mono TRAVEL masthead, Cinzel trip title, ticket Daily/Travel switch, perforated meta strip, stamped My spending card with dashed frame and tear-off shared-total footer, three-cell tab rail, printed date captions, receipt-style expense rows, ticket pair cards and a dashed single-currency control.
@@ -1144,7 +1144,23 @@ ZIP received2026-10-24: extracted at /workspace/verification/quick-add-v3-2026-1
 - History: fixed the `.ms-divider` default medium border that rendered as a striped bar, styled revision rows and the three-cell history rail. Final statement and the trip expense editor received the same paper, mono-caption and stamp treatment.
 - Verification: `npm run build`, `npm run lint` and `npm test` (951 passed / 135 files) passed. Authenticated local screenshots at 390 and 691 CSS px covered the five screens plus the editor and statement; the Home travel fixture covered its summary. Mobile emulation painted stale frames, so 320 is CSS-reasoned, not captured; physical device QA remains pending. Nothing was committed or deployed.
 
-### 2026-12-10 — Ticket Stub whole-app theme + travel mode published
+### 2026-12-10 ï¿½ Ticket Stub whole-app theme + travel mode published
 - PR #76 squash-merged to `main` at `4e1e16f`. PR checks `48479873829` passed all eight jobs plus the Vercel preview. Main checks `48483138817` first hit a Supabase local port 54324 collision in `trip-members-browser` before any test; the failed job was rerun and the run is fully green.
 - Production canonical returns 200 and now serves `/assets/index-Dv1TaZMA.css` (151,055 chars) and `/assets/index-DEX0kp3k.js`. The CSS contains `ticket-stub`, `ticket-coral-ink`, `tt-c-records` and `ue-amount-input`; the JS contains `fonts.googleapis.com` and `ticket-stub`; `sw.js` precaches both. The pre-merge CSS was `index-B_off7Ha.css` (61,265 chars) without the theme layer.
 - Included the Quick Add accessibility pass and the new `useBodyScrollLock` hook, the whole-app theme mapper, the travel ticket restyle, the collapsed recorded-payments summary in Settle up, and the role-based environment commit. No schema, RLS, financial calculation, settlement RPC or production database change. Authenticated phone-width and physical Honor QA remain pending.
+
+### 2026-12-10 ï¿½ Bottom navigation A + 2 and Ticket keypad
+- Replaced the split nav surface + floating seal with one 68px five-column paper rail from the supplied A + 2 handoff. Four tabs keep the real routes and active mapping; the centre is a 34px brick ticket raised 3px inside the rail. Active icons lift 4px/1.08 with a 16 ï¿½ 2px underline; labels are 10px and hit areas stay at least 48px.
+- CenterActionButton now owns the 150ms ticket pull: rapid clicks coalesce, route changes and unmount cancel it, reduced motion opens immediately, and the existing Quick Add opener runs once. The standalone centre action remains for nav-hidden pages.
+- Ticket keypad is now 7 8 9 ï¿½ / 4 5 6 ï¿½ / 1 2 3 - / 0 . ? + / C % = OK, with no keypad save key, a grip that can be pulled down to dismiss, = that evaluates without closing, and OK that closes and returns focus to the amount. Denim & Paper keeps its original keypad and Quick Save key.
+- Verification: build, lint and 954 tests / 135 files passed. Visual checks in both themes at 691; DOM measurements at 320 (300px rail, centred 34px ticket, no label truncation, keypad fits with OK visible); a synthetic 90px grip drag closed the keypad and returned focus. Physical Honor gesture-bar/keyboard QA remains pending. Nothing was committed or deployed.
+
+### 2026-12-10 ï¿½ Quick Add backdrop dismissal and spacing
+- Clicking the dim area outside the Quick Add sheet now closes it through the existing guarded close path; clicks inside the sheet are unaffected. A unit test covers both directions.
+- The Ticket sheet uses spare height in the closed-keypad state: the receipt, category block, paid/split block and Save carry auto top margins, so the form is no longer packed at the top with one empty gap above Save. Amount-to-note, category gaps and the paid/split cards also gained a little breathing room. When the keypad is open the auto margins collapse and the content scrolls as before.
+- Verification: build, lint and the full suite passed (955 tests / 135 files). Visual check at 691 CSS px confirmed the distributed spacing and backdrop close; the backdrop and inside-click paths are covered by a unit test.
+
+### 2026-12-10 — Quick Add category and details composition
+- Replaced the auto-margin spacing experiment: with the keypad closed the Ticket sheet now shrinks to its content (max 94dvh) and only takes the fixed height when the tray is open, so there is no dead space above Save.
+- Category now has a single header line with the label on the left and ALL CATEGORIES › on the right; the centred All Categories row and its extra grid tile are removed in Ticket Stub. Paid with and Split with are grouped in one Details paper card separated by a dashed rule instead of two floating cards. Denim & Paper keeps its previous category tile and layout.
+- Verification: build, lint and the full suite passed (955 tests / 135 files). Checked the closed-keypad composition at 691 CSS px; backdrop close and the keypad states remain. Physical device QA is still pending; nothing committed or deployed.

@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { readFileSync } from 'node:fs'
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
@@ -68,7 +68,24 @@ describe('paper bottom navigation', () => {
     expect(onClick).not.toHaveBeenCalled()
   })
 
-  it('calls the existing quick add handler and stays above a 44px target', async () => {
+  it('calls the existing quick add handler from the nav ticket and stays above a 48px target', async () => {
+    const user = userEvent.setup()
+    const onAdd = vi.fn()
+    render(
+      <MemoryRouter>
+        <BottomNavigation onQuickAdd={onAdd} />
+      </MemoryRouter>,
+    )
+    const add = screen.getByRole('button', { name: 'Quick add expense' })
+    await user.click(add)
+    expect(onAdd).toHaveBeenCalledOnce()
+    expect(add.getAttribute('aria-pressed')).toBe('false')
+    expect(paperCss).toContain('min-height: 48px')
+    expect(paperCss).toContain('env(safe-area-inset-bottom)')
+    expect(paperCss).toContain('prefers-reduced-motion')
+  })
+
+  it('keeps the standalone quick add action for pages without the nav', async () => {
     const user = userEvent.setup()
     const onAdd = vi.fn()
     render(<GlobalMoneyAction onAdd={onAdd} />)
@@ -76,9 +93,38 @@ describe('paper bottom navigation', () => {
     await user.click(add)
     expect(onAdd).toHaveBeenCalledOnce()
     expect(add.getAttribute('aria-pressed')).toBe('false')
-    expect(paperCss).toContain('min-height: 44px')
-    expect(paperCss).toContain('env(safe-area-inset-bottom)')
-    expect(paperCss).toContain('prefers-reduced-motion')
+  })
+
+  it('coalesces rapid ticket presses into one open after the pull', async () => {
+    const user = userEvent.setup()
+    const onAdd = vi.fn()
+    let resolveFinished: (() => void) | null = null
+    const cancel = vi.fn()
+    const animate = vi.fn(() => {
+      const finished = new Promise<void>((resolve) => { resolveFinished = resolve })
+      return { finished, cancel } as unknown as Animation
+    })
+    Object.defineProperty(HTMLElement.prototype, 'animate', { configurable: true, value: animate })
+    try {
+      render(
+        <MemoryRouter>
+          <BottomNavigation onQuickAdd={onAdd} />
+        </MemoryRouter>,
+      )
+      const add = screen.getByRole('button', { name: 'Quick add expense' })
+      await user.click(add)
+      await user.click(add)
+      await user.click(add)
+      expect(onAdd).not.toHaveBeenCalled()
+      expect(animate).toHaveBeenCalledOnce()
+      await act(async () => {
+        resolveFinished?.()
+        await Promise.resolve()
+      })
+      expect(onAdd).toHaveBeenCalledOnce()
+    } finally {
+      delete (HTMLElement.prototype as { animate?: unknown }).animate
+    }
   })
 
   it('gives the quick add sheet the paper surface and safe area', () => {

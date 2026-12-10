@@ -4,13 +4,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import UniversalQuickAddSheet from './UniversalQuickAddSheet'
 import { createUniversalQuickAddSession, updateUniversalQuickAddValues } from '../lib/universalQuickAdd'
+import { useStore } from '../store/useStore'
 const mocked=vi.hoisted(()=>({submit:vi.fn(),accounts:vi.fn()}))
 vi.mock('../hooks/useAuth',()=>({useAuth:()=>({authUser:{participantId:'self'}})}))
 vi.mock('../lib/moneyContextCatalog',()=>({EMPTY_MONEY_CONTEXT_CATALOG:{people:[],groups:[],trips:[],peopleParticipants:[]},loadMoneyContextCatalog:async()=>({people:[],groups:[],trips:[],peopleParticipants:[]})}))
 vi.mock('../lib/quickAccounts',()=>({loadQuickAccounts:mocked.accounts}))
 vi.mock('../lib/multicurrencyRepository',()=>({loadFundingMetadata:async()=>({bundles:[],anchors:[]})}))
 const self={id:'self',displayName:'Me',kind:'account' as const}
-function Harness({shared=false,trip=false,configure=async()=>true}:{shared?:boolean;trip?:boolean;configure?:()=>Promise<boolean>}={}){const [session,setSession]=useState(()=>createUniversalQuickAddSession({identityKey:'u',sessionId:'s',clientRequestId:'r',startedAtMs:1,entryPoint:'global',context:{ref:shared||trip?{kind:'space',spaceId:'g',spaceType:trip?'trip':'group',displayName:trip?'Trip':'Group'}:{kind:'personal'},currentParticipantId:'self',availableParticipants:shared||trip?[self,{id:'friend',displayName:'Alex',kind:'manual'}]:[self],defaultCurrency:'MYR'}}));return <UniversalQuickAddSheet session={session} expenses={[]} onUpdate={patch=>setSession(s=>updateUniversalQuickAddValues(s,patch))} onClose={()=>{}} onCommitContext={async()=>({ok:false})} onPickerOpenChange={()=>{}} onConfigureSplit={configure} onSubmit={mocked.submit}/>}
+function Harness({shared=false,trip=false,configure=async()=>true,onClose=()=>{}}:{shared?:boolean;trip?:boolean;configure?:()=>Promise<boolean>;onClose?:()=>void}={}){const [session,setSession]=useState(()=>createUniversalQuickAddSession({identityKey:'u',sessionId:'s',clientRequestId:'r',startedAtMs:1,entryPoint:'global',context:{ref:shared||trip?{kind:'space',spaceId:'g',spaceType:trip?'trip':'group',displayName:trip?'Trip':'Group'}:{kind:'personal'},currentParticipantId:'self',availableParticipants:shared||trip?[self,{id:'friend',displayName:'Alex',kind:'manual'}]:[self],defaultCurrency:'MYR'}}));return <UniversalQuickAddSheet session={session} expenses={[]} onUpdate={patch=>setSession(s=>updateUniversalQuickAddValues(s,patch))} onClose={onClose} onCommitContext={async()=>({ok:false})} onPickerOpenChange={()=>{}} onConfigureSplit={configure} onSubmit={mocked.submit}/>}
 beforeEach(()=>{mocked.accounts.mockReset();mocked.accounts.mockResolvedValue([{id:'wallet',parentAccountId:'wallet',name:'Touch n Go',currency:'MYR',account_type:'ewallet',accountType:'ewallet',accountClass:'asset',archived:false,openingStatus:'unknown',entrySumMinor:0,version:1,parentVersion:1,displayOrder:0,isDefault:true,is_default:true}]);localStorage.clear();mocked.submit.mockReset();mocked.submit.mockResolvedValue({ok:true});render(<Harness/>)})
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
 describe('Quick Add capture',()=>{
@@ -160,3 +161,29 @@ it('retains a confirmed actual draft across account panel dismissal and rolls ba
   expect((screen.getByRole('checkbox',{name:'Alex'})as HTMLInputElement).checked).toBe(true);
   fireEvent.click(screen.getByRole('button',{name:'Apply split'}));expect(mocked.submit).not.toHaveBeenCalled();
  });
+
+it('gives the ticket keypad a dismiss action instead of a save key', () => {
+  cleanup()
+  useStore.getState().setThemeId('ticket-stub')
+  render(<Harness />)
+  const main = document.querySelector('.qa-main')
+  expect(main?.getAttribute('data-ticket-keypad')).toBe('open')
+  expect(screen.queryByRole('button', { name: 'Save and close' })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: '1' }))
+  fireEvent.click(screen.getByRole('button', { name: '2' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Calculate amount' }))
+  expect(main?.getAttribute('data-ticket-keypad')).toBe('open')
+  fireEvent.click(screen.getByRole('button', { name: 'Close keypad' }))
+  expect(main?.getAttribute('data-ticket-keypad')).toBe('closed')
+  useStore.getState().setThemeId('solid-vintage')
+})
+
+it('closes on a backdrop click but not on a click inside the sheet', async () => {
+  cleanup()
+  const onClose = vi.fn()
+  render(<Harness onClose={onClose} />)
+  fireEvent.click(document.querySelector('.qa-main') as HTMLElement)
+  expect(onClose).not.toHaveBeenCalled()
+  fireEvent.click(document.querySelector('.qa-backdrop') as HTMLElement)
+  await waitFor(() => expect(onClose).toHaveBeenCalledOnce())
+})

@@ -273,6 +273,38 @@ Primary device: **Honor Magic 7 Pro, portrait.** See
 5. Accessible states: visible focus, 44px targets, 4.5:1 body contrast, labels
    that are not placeholders.
 
+## Bottom navigation and Quick Add keypad
+
+**2026-12-10 A + 2 navigation (approved).** The bottom bar is one 68px paper
+rail with five equal columns: Daily, Shared, Quick Add, Insights, Me. Icons are
+21px, labels 10px, and each hit area is at least 48px. The active icon lifts
+4px, scales to 1.08 and turns ink while its label gains weight and a 16 × 2px
+underline; only the icon moves. The centre control is a 34px brick-red ticket
+(5px radius) centred in the rail and raised 3px, with a paper grain, dark edge,
+light inner rim and a 16px plus. A press lifts it 18px for 150ms, then calls the
+existing Quick Add opener once; rapid presses coalesce, route changes and
+unmounts cancel the call, and reduced motion opens immediately. Colours map to
+each theme's tokens (`--tt-surface`, `--tt-border`, `--tt-ink`, `--tt-primary`,
+`--tt-expense`), so Denim & Paper and Ticket Stub both keep their palettes.
+
+**2026-12-10 Quick Add ticket keypad (approved).** The Ticket Stub keypad is a
+four-column calculator: `7 8 9 ÷ / 4 5 6 × / 1 2 3 − / 0 . ⌫ + / C % = OK`.
+Backspace sits next to zero for thumb reach, operators share the right column,
+and the equals key is cobalt. The keypad has no save key; the form's Save stamp
+remains the save action. `=` evaluates without closing, while `OK` dismisses the
+keypad and returns focus to the amount. The grip above the keys can be pulled
+down to dismiss and snaps back below the threshold; dragging up is resisted.
+Denim & Paper keeps its original keypad and Quick Save key. Clicking the dim
+backdrop closes Quick Add while clicks inside the sheet do not.
+
+**2026-12-10 Quick Add composition (approved).** With the keypad closed the
+Ticket sheet shrinks to its content (maximum `94dvh`) instead of stretching to a
+fixed height; opening the keypad restores the fixed height for the tray. The
+Category block has one header line — `CATEGORY` left, `ALL CATEGORIES ›` right —
+above the 4 × 2 stamps, replacing the centred All Categories row. Paid with and
+Split with sit in one Details paper card, separated by a dashed rule, rather
+than two floating cards.
+
 ## Where design explorations live
 
 Throwaway visual exploration follows `.cursor/rules/design.mdc` and writes
