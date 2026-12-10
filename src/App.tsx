@@ -4,6 +4,7 @@ import * as Sentry from '@sentry/react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useStore } from './store/useStore'
 import { resolveThemeId } from './lib/themes'
+import { ensureThemeFonts } from './lib/themeFonts'
 import { useT } from './lib/i18n'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 
@@ -67,7 +68,9 @@ function AppRoutes() {
   useEffect(() => {
     // resolveThemeId keeps retired palette ids in old localStorage from
     // resolving to a `[data-theme]` block that no longer exists.
-    document.documentElement.setAttribute('data-theme', resolveThemeId(themeId))
+    const resolved = resolveThemeId(themeId)
+    document.documentElement.setAttribute('data-theme', resolved)
+    ensureThemeFonts(resolved)
   }, [themeId])
 
   useEffect(() => {

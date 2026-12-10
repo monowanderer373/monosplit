@@ -63,20 +63,22 @@ Two user-selectable themes exist. They are registered in `src/lib/themes.ts`;
 | Id | Name | Scope |
 | --- | --- | --- |
 | `solid-vintage` | Denim & Paper | Default. Whole app. |
-| `ticket-stub` | Ticket Stub | Quick Add only, via `src/components/quick-add-ticket-stub.css`. |
+| `ticket-stub` | Ticket Stub | Whole app, gated by `html[data-theme="ticket-stub"]`: `src/ticket-stub-theme.css` plus `src/components/quick-add-ticket-stub.css` for Quick Add. |
 
 Rules:
 
-- Never add global `--ms-*` overrides for a scoped theme. Ticket Stub styles
-  only its own components so Denim & Paper is provably unchanged.
+- Never add global `--ms-*` overrides outside the gated theme layer. Ticket Stub
+  restyles only inside `html[data-theme="ticket-stub"]`, so Denim & Paper is
+  provably unchanged.
 - Adding a palette means one entry in `THEMES` plus a matching
   `[data-theme="…"]` block. Never repaint components one at a time.
 
 ### Denim & Paper tokens (`src/denim-paper.css` — verified active)
 
-`src/denim-paper.css` is imported in `src/main.tsx` and resolves last, so these
-are the values the product actually renders. `src/lib/themes.ts` declares the
-same palette as `--ms-*` fallbacks.
+`src/denim-paper.css` is imported in `src/main.tsx` before the Ticket Stub
+layer. That layer is fully gated by `html[data-theme="ticket-stub"]`, so for
+Denim & Paper these remain the values the product renders. `src/lib/themes.ts`
+declares the same palette as `--ms-*` fallbacks.
 
 | Role | Token | Value |
 | --- | --- | --- |
@@ -113,10 +115,14 @@ An opt-in dark theme exists as `[data-tt-theme="paper-dark"]` in
 `denim-paper.css`. Nothing in `src/**/*.tsx` sets that attribute today, so it is
 dormant. Do not build UI that assumes it.
 
-### Ticket Stub tokens (`src/lib/themes.ts`, `src/components/quick-add-ticket-stub.css` — verified active)
+### Ticket Stub tokens (`src/lib/themes.ts`, `src/ticket-stub-theme.css`, `src/components/quick-add-ticket-stub.css` — verified active)
 
-Scoped by `html[data-theme="ticket-stub"]`; every selector in that file is gated
-by the attribute, so nothing leaks into other screens.
+Gated by `html[data-theme="ticket-stub"]`. The whole-app layer maps the
+`--tt-*`, `--ms-*`, `--i-*`, `--sa-*`, `--me-*`, `--cp-*`, `--ttmc-*`, `--tw-*`,
+`--ue-*`, `--fx-*` scopes and the routed-settlement `--paper`/`--surface` shell
+tokens onto the Ticket Stub palette, so page CSS keeps its own structure while
+the paper, ink and accent change. Quick Add keeps its dedicated file because its
+layout is also theme-specific.
 
 | Role | Value |
 | --- | --- |
@@ -124,6 +130,7 @@ by the attribute, so nothing leaks into other screens.
 | Ink | `#1A2340` / `#4A5470` (secondary) |
 | Cobalt (primary) | `#2647C8` / `#1B348F` (pressed) |
 | Coral (stamp) | `#E8735A` / `#C9543E` (pressed) |
+| Coral ink (small text, selection borders) | `#A83A2B` |
 | Mustard | `#E0AE3F` |
 | Sage | `#6F9A94` |
 | Rules / hairline | `rgba(26, 35, 64, .22)` / `.46` |
@@ -134,6 +141,32 @@ by the attribute, so nothing leaks into other screens.
 Those three Ticket Stub fonts load from Google Fonts via `@import` at the top of
 `quick-add-ticket-stub.css`, unlike the self-hosted Departure Mono used by Denim
 & Paper.
+
+**2026-12-10 Ticket Stub whole-app scope (approved).** Ticket Stub is a
+whole-app theme, not a Quick Add skin. The CSS layer is
+`src/ticket-stub-theme.css`, imported once from `src/main.tsx`, and every
+selector starts with `html[data-theme="ticket-stub"]`. It maps each page's local
+token scope onto the palette above and applies paper surfaces, hairline rules,
+4px card radius and stamp buttons. Quick Add keeps
+`src/components/quick-add-ticket-stub.css` because its layout is theme-specific.
+Refinement is incremental per screen; a screen not yet refined still inherits the
+correct palette from the token map. Micro labels on the surrounding app run at
+9–10px Space Mono with uppercase tracking; the Quick Add floor recorded below
+applies to its own labels.
+
+**2026-12-10 accessibility pass (approved).** Light coral remains the stamp and
+surface accent. Small coral text, active underlines, selection borders and
+checks use `#A83A2B` (`5.33:1` on paper). Coral-filled primary actions use
+`#A83A2B` with white text (`6.35:1`). Ticket Stub micro labels have a 10px
+floor, and actionable/status labels use 11px. The small header circles and the
+ledger caption keep their visual size but carry a 44px hit area.
+
+**2026-12-10 Ticket Stub Quick Add layout (approved).** At `≤359px` the Quick
+Add card is full-bleed (`100dvh`, no border, radius or shadow); from `360px` up
+it remains the floating ticket. The keypad tray reserves `380px` of scroll space
+so Paid with / Split with can be reached above it. The masthead shows `TODAY`
+only when the occurred date is today; for another date it shows that weekday,
+with the full date underneath.
 
 ## Typography
 
@@ -290,8 +323,9 @@ Recorded honestly so nobody treats a guess as an approved decision.
   `427 × 933` CSS px (1280 × 2800 physical at density 3.0). Not confirmed on
   the physical device. Treat 390–430 as the design band and verify on hardware
   before claiming device-level QA.
-- Expense/income semantics above are verified in Denim & Paper. The Ticket Stub
-  palette's own positive/negative colours are used only inside Quick Add.
+- Expense/income semantics above are verified in Denim & Paper. Ticket Stub
+  keeps the same semantic mapping: coral ink means expense or money owed, sage
+  means income or money owed to you.
 - The `font-size` values above are the ones observed in `src/index.css`; there is
   no formal type-scale token set. Do not invent one without approval.
 - `src/matte-paper.css` and `src/paper-system.css` are unreferenced. It is not

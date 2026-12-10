@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useAccessibleDialog } from '../hooks/useAccessibleDialog'
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import { usePersonalLedger } from '../hooks/usePersonalLedger'
 import { useUniversalQuickAdd } from '../hooks/useUniversalQuickAdd'
 import { useT } from '../lib/i18n'
@@ -29,6 +30,7 @@ export default function GlobalMoneyActionHost() {
   const quickAdd = useUniversalQuickAdd()
   const action = quickAdd.action
   const recordedStart = useRef<number | null>(null)
+  useBodyScrollLock(Boolean(action && authUser?.participantId))
 
   useEffect(() => {
     if (!action || !authUser?.participantId || recordedStart.current === action.startedAtMs) return

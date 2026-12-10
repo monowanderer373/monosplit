@@ -5,6 +5,10 @@ import './design.css'
 import './denim-paper.css'
 import './styles/multicurrency.css'
 import App from './App.tsx'
+// Whole-app Ticket Stub layer. Gated by html[data-theme="ticket-stub"], loaded
+// after App so it resolves behind the lazily imported page styles but wins on
+// the extra html[data-theme] + #root specificity.
+import './ticket-stub-theme.css'
 import { applyPreviewBuildMarker } from './lib/previewBuildMarker'
 import { initializeObservability } from './lib/telemetry'
 

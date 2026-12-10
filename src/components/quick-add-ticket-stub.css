@@ -14,6 +14,9 @@ html[data-theme="ticket-stub"] {
   --ticket-cobalt-2: #1b348f;
   --ticket-coral: #e8735a;
   --ticket-coral-2: #c9543e;
+  /* 2026-12-10 accessibility pass: 5.33:1 on paper, for small coral text and
+     selection borders. The light coral stays a surface/stamp accent. */
+  --ticket-coral-ink: #a83a2b;
   --ticket-mustard: #e0ae3f;
   --ticket-sage: #6f9a94;
   --ticket-line: rgba(26, 35, 64, 0.22);
@@ -2078,4 +2081,274 @@ html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa
   border-radius: 3px;
   background: var(--ticket-paper-2);
   font-size: 10px;
+}
+
+/* --------------------------------------------------------------------------
+ * 2026-12-10 accessibility pass (P1).
+ * 44px targets, a 10px micro-type floor and a darker coral for small text,
+ * selection borders and primary actions. The paper composition is unchanged.
+ * Keep this block last so it outranks the earlier refinements.
+ * ------------------------------------------------------------------------ */
+
+/* Hit areas: keep the small paper controls visually, make the target 44px. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-icon-button {
+  position: relative;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-icon-button::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-icon-button::after {
+  inset: -7px;
+}
+
+/* Visible 44px rows for controls that sit side by side or own a scroll area. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more {
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-type-tabs {
+  height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-type-tab,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-tab-face {
+  height: 44px;
+  min-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-search,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-search-input {
+  min-height: 44px;
+  height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option {
+  min-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-picker-footer,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-more-button {
+  min-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-commit-face {
+  min-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment button {
+  min-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment button {
+  height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-header > input {
+  min-height: 44px;
+  height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-primary,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-footer .qa-panel-footer,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-items button.qa-primary,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row .qa-text-button,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-two-buttons > button,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-item input:not([type="checkbox"]) {
+  min-height: 44px;
+}
+
+/* Micro-type floor: 10px labels, 11px actions and inputs. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-ticket-masthead small {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-receipt-date small {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more span {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger > small {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-copy small {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-cta {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-tab-face {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-search-input {
+  font-size: 11px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option-title {
+  font-size: 11px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option-meta {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-commit-face,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open :is(.qa-selected-count, .qa-recent-label, .qa-more-button) {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row small,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row > span,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-selected-count,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-recent-label,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row .qa-text-button,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-item-people,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-stack > label,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-two-buttons > button {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment button {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-stack input {
+  min-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-body input:not([type="checkbox"]),
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-person input:not([type="checkbox"]) {
+  min-height: 44px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-header > input,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-stack input,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-item input:not([type="checkbox"]) {
+  font-size: 11px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-primary,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-footer .qa-panel-footer {
+  font-size: 11px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-items button.qa-primary {
+  font-size: 10px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad .qa-save-key span,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-keypad .qa-save-options {
+  font-size: 10px;
+}
+
+/* Coral contrast: 5.33:1 for small text/borders; 6.35:1 for dark fills. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button[aria-expanded="true"] > .qa-icon:last-child,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-context-button:hover,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-account-trigger > small,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-cta,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-calculated,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more::after,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category-more:hover,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-ticket-save,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-total-row .qa-text-button {
+  color: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-ticket-save {
+  border-color: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-ticket-save:hover:not(:disabled) {
+  background: var(--ticket-coral-ink);
+  color: #fff;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category[aria-pressed="true"],
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category.is-selected {
+  border-color: var(--ticket-coral-ink);
+  color: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category[aria-pressed="true"]::after,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category.is-selected::after {
+  border-color: rgba(168, 58, 43, 0.45);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot:not(.is-picker-open) .qa-category.is-suggested::after {
+  box-shadow: 0 0 0 1px var(--ticket-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-selection-mark,
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option input[type="checkbox"]:checked {
+  border-color: var(--ticket-coral-ink);
+  background: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option[aria-pressed="true"],
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-option[data-selected="true"] {
+  border-color: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-type-tab[aria-selected="true"] .qa-tab-face {
+  border-bottom-color: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-segment button[aria-pressed="true"] {
+  border-bottom-color: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-person-choice, .qa-split-person)[data-selected="true"] {
+  border-color: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface :is(.qa-person-choice, .qa-split-person) input[type="checkbox"]:checked {
+  border-color: var(--ticket-coral-ink);
+  background: var(--ticket-coral-ink);
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-people-footer > button {
+  min-height: 44px;
+  font-size: 11px;
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-category-or-picker-slot.is-picker-open .qa-commit-face,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-primary,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-split-footer .qa-panel-footer,
+html[data-theme="ticket-stub"] #root .qa-backdrop.qa-split-page-host .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-split-page-surface .qa-items button.qa-primary {
+  background: var(--ticket-coral-ink);
+  border-color: var(--ticket-coral-ink);
+  color: #fff;
+}
+
+/* Keep the disabled stamp identifiable, and keep the ticket entrance inside the
+   viewport at 320: 200ms / 12px instead of the base 260ms / 35px. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 .qa-ticket-save:disabled {
+  opacity: 0.62;
+}
+@keyframes ticket-card-rise {
+  from { opacity: 0.3; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html[data-theme="ticket-stub"] #root .qa-backdrop:not(.qa-leaving):not(.qa-split-page-host) .qa-main.qa-stationery.tt-qa-context.qa-v3 {
+  animation: ticket-card-rise 200ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 {
+    animation: none !important;
+  }
+}
+
+/* The keypad tray is an overlay; reserve its height inside the scroll area so
+   the Paid with / Split with cards can be scrolled above it instead of being
+   permanently hidden. */
+html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3[data-ticket-keypad="open"] > .qa-content {
+  padding-bottom: 380px;
+}
+
+/* 320 is a full-bleed capture screen; 360 and up keep the floating ticket. */
+@keyframes ticket-screen-in {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+@media (max-width: 359px) {
+  html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3,
+  html[data-theme="ticket-stub"] body > .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3 > .qa-content {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  html[data-theme="ticket-stub"] #root .qa-backdrop .qa-main.qa-stationery.tt-qa-context.qa-v3[data-ticket-keypad="open"] > .qa-content {
+    padding-bottom: 380px;
+  }
+  html[data-theme="ticket-stub"] #root .qa-backdrop:not(.qa-leaving):not(.qa-split-page-host) .qa-main.qa-stationery.tt-qa-context.qa-v3 {
+    animation: ticket-screen-in 160ms ease-out both;
+  }
 }
