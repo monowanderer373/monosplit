@@ -1,6 +1,16 @@
 # Tabby Tally project status
 
-## 2026-12-10 — Ticket Stub travel mode deep pass (local, not deployed)
+## 2026-12-10 — Ticket Stub whole-app theme + travel mode (published)
+
+- **Released.** PR #76 squash-merged to `main` at `4e1e16f`. It contains the gated whole-app Ticket Stub layer, the travel-mode deep pass, the Quick Add accessibility pass and body scroll lock, the role-based environment commit, and the design/work-log records.
+- **PR checks.** Run `48479873829` passed all jobs: app 2m18s, database 4m00s, historical upgrade 3m48s, production-ui 7m12s, travel browser 6m27s, full browser 21m34s, collect/pay 4m37s, trip members 7m15s, plus the Vercel preview.
+- **Main checks.** Run `48483138817` first reported `trip-members-browser` failing before any test because the disposable runner already held host port 54324 for the local Supabase stack. The failed job was rerun and passed; the run conclusion is now **success** with all eight jobs green.
+- **Published evidence.** Canonical `https://tabby-tally-monowanderer373s-projects.vercel.app/` returns 200. The served CSS moved from `/assets/index-B_off7Ha.css` (61,265 chars, no theme layer) to `/assets/index-Dv1TaZMA.css` (151,055 chars) and contains `ticket-stub`, `ticket-coral-ink`, `tt-c-records` and `ue-amount-input`; the served `/assets/index-DEX0kp3k.js` contains `fonts.googleapis.com` and `ticket-stub`; `sw.js` precaches both new assets. Live HTML, CSS, JS and the service worker were read back after the merge, not inferred from the build.
+- **Unchanged.** No financial calculation, RPC, schema, RLS, identity or settlement semantics changed. No production database work was performed.
+- **Remaining.** Authenticated phone-width QA (320) and a physical Honor device pass are still pending. Private trip screenshots were used locally for verification only and are not committed.
+
+## 2026-12-10 — Ticket Stub travel mode deep pass (local checkpoint, superseded by the published release above)
+
 
 - **Scope.** Travel mode was reviewed screen by screen and restyled as a paper ticket: Home travel summary, trip masthead, My spending card, Expenses, Settle up, History, Final statement sheet and the unified trip expense editor. No financial calculation, RPC, schema, RLS, identity or settlement behaviour changed.
 - **Visual changes.** The Travel page now uses a mono caption masthead with a Cinzel trip title, a ticket Daily/Travel switch, a perforated meta strip, a stamped My spending card with ledger rows and a tear-off shared-total footer, a three-cell ticket tab rail, receipt-style expense rows with printed date captions, ticket cards for settle-up pairs and a ruled final-statement sheet. The Home travel summary now uses the same money card, a paper trip label instead of the leather chip, and a ticket density switch. Recorded member-balance payments stay reachable in Settle up but are collapsed behind a count so balances and payment actions come first; History keeps the full list.
