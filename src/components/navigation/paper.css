@@ -79,29 +79,32 @@
 @media (prefers-reduced-transparency: reduce) {
   .tt-nav-blur { background: rgb(248 246 240 / .94); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
-.tt-nav { position: fixed; inset-inline: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; justify-content: center; padding-inline: 16px; pointer-events: none; }
-#root .tt-nav-surface { position: relative; width: min(100%,560px); height: 62px; box-sizing: border-box; pointer-events: auto; isolation: isolate; background: var(--tt-surface); border: 1px solid var(--tt-border); border-radius: 16px; box-shadow: var(--tt-shadow-nav); }
+.tt-nav { position: fixed; inset-inline: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; justify-content: center; padding-inline: 12px; pointer-events: none; }
+#root .tt-nav-surface { position: relative; width: min(100%,560px); height: 68px; box-sizing: border-box; pointer-events: auto; isolation: isolate; background: var(--tt-surface); border: 1px solid var(--tt-border); border-radius: 10px; box-shadow: 0 2px 0 rgb(75 56 32 / .07), 0 5px 12px rgb(75 56 32 / .05); }
 #root .tt-nav-surface::before, #root .tt-nav-surface::after { content: none; }
-#root .tt-nav-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); height: 60px; min-height: 60px; padding: 0; align-items: center; }
-#root .tt-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; min-width: 0; padding: 4px 2px; background: transparent; border: 0; border-radius: 10px; font: inherit; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--tt-secondary); cursor: pointer; transition: background-color 140ms ease-out,color 140ms ease-out; }
-#root .tt-nav-item[aria-current="page"] { color: var(--tt-primary); font-weight: 650; background: transparent; box-shadow: none; }
-#root .tt-nav-item:hover { background: var(--tt-primary-soft); }
-.tt-nav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#root .tt-icon-plate { display: grid; place-items: center; width: 20px; height: 20px; color: inherit; }
-#root .tt-icon-plate svg { width: 20px; height: 20px; stroke: none; filter: none; }
-.tt-marker { display: none; }
+#root .tt-nav-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); height: 66px; min-height: 66px; padding: 0; align-items: stretch; }
+#root .tt-nav-item { display: grid; grid-template-rows: 22px auto 3px; align-content: center; justify-items: center; gap: 4px; min-height: 48px; min-width: 0; padding: 0 2px; background: transparent; border: 0; border-radius: 8px; font: inherit; font-size: 10px; line-height: 1.1; font-weight: 600; color: var(--tt-secondary); cursor: pointer; transition: color 140ms ease-out; }
+#root .tt-nav-item[aria-current="page"] { color: var(--tt-ink); font-weight: 800; background: transparent; box-shadow: none; }
+#root .tt-nav-item:hover { background: transparent; }
+.tt-nav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+#root .tt-nav-item[aria-current="page"] .tt-nav-label { font-weight: 800; }
+#root .tt-icon-plate { display: grid; place-items: center; width: 21px; height: 21px; color: var(--tt-secondary); opacity: .62; transition: transform 160ms cubic-bezier(.16,1,.3,1), color 160ms ease-out, opacity 160ms ease-out; }
+#root .tt-icon-plate svg { width: 21px; height: 21px; stroke: none; filter: none; }
+#root .tt-nav-item[aria-current="page"] .tt-icon-plate { color: var(--tt-ink); opacity: 1; transform: translateY(-4px) scale(1.08); }
+#root .tt-marker { display: block; width: 16px; height: 2px; border-radius: 1px; background: var(--tt-primary); transform: scaleX(0); transition: transform 120ms ease-out; }
+#root .tt-nav-item[aria-current="page"] .tt-marker { transform: scaleX(1); }
+
+/* The centre Quick Add ticket: one tile inside the five-column rail. */
+#root .tt-add { appearance: none; display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; overflow: visible; -webkit-tap-highlight-color: transparent; }
+#root .tt-add:disabled { opacity: .55; cursor: default; }
+#root .tt-ticket { position: relative; top: -3px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--tt-expense) 78%, #000); border-radius: 5px; background-color: var(--tt-expense); background-image: url('/denim-paper/paper-grain.svg'); background-size: 24px; background-blend-mode: soft-light; box-shadow: inset 0 0 0 1px rgb(255 228 199 / .36), inset 0 -2px rgb(87 32 22 / .38), 0 1px 2px rgb(84 38 30 / .19); color: #fff6e7; }
+.tt-plus { position: relative; width: 16px; height: 16px; }
+.tt-plus::before, .tt-plus::after { content: ""; position: absolute; inset: 7px 0; border-radius: 1px; background: currentColor; }
+.tt-plus::after { transform: rotate(90deg); }
+
 #root .tt-center-layer { position: fixed; inset-inline: 0; z-index: 31; display: flex; justify-content: center; bottom: calc(16px + env(safe-area-inset-bottom, 0px) + 5px); pointer-events: none; }
-#root .tt-seal { position: relative; isolation: isolate; pointer-events: auto; width: 52px; height: 52px; min-width: 44px; min-height: 44px; border: 0; border-radius: 15px; background: var(--tt-primary); color: var(--tt-stitch); padding: 0; cursor: pointer; filter: none; box-shadow: var(--tt-shadow-button); transition: background-color 140ms ease-out,transform 140ms ease-out,box-shadow 140ms ease-out; }
-#root .tt-seal::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: url('/denim-paper/denim-weave.svg') repeat; background-size: 24px; opacity: .35; z-index: -1; pointer-events: none; }
-#root .tt-seal::after { content: none; }
-.tt-seal-stitch { position: absolute; inset: 0; width: 52px; height: 52px; opacity: .8; pointer-events: none; }
-.tt-seal-plus { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-#root .tt-seal-plus svg { display: block; width: 22px; height: 22px; filter: none; transition: transform 160ms ease-out; }
-#root .tt-seal[data-open="true"] .tt-seal-plus svg { transform: rotate(45deg); }
-#root .tt-seal:hover:not(:disabled) { background-color: var(--tt-primary-hover); }
-#root .tt-seal:active:not(:disabled) { background-color: var(--tt-primary-pressed); transform: translateY(1px); box-shadow: var(--tt-shadow-pressed); }
-#root .tt-seal:disabled { opacity: .5; cursor: not-allowed; }
-#root :is(.tt-nav-item,.tt-seal):focus-visible { outline: 2px solid var(--tt-focus); outline-offset: 2px; }
+#root .tt-center-layer .tt-add { pointer-events: auto; }
+#root :is(.tt-nav-item,.tt-add):focus-visible { outline: 2px solid var(--tt-focus); outline-offset: 2px; }
 
 .tt-icon-button {
   display: inline-grid;
@@ -242,15 +245,13 @@
 }
 
 @media (max-width: 359px) {
-  .tt-nav-label { font-size: 11px; }
-  .tt-nav { padding-inline: 8px; }
+  .tt-nav-label { font-size: 10px; }
+  .tt-nav { padding-inline: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tt-icon-plate,
   .tt-marker,
-  .tt-seal,
-  .tt-seal-plus svg,
   .tt-nav-item,
   .tt-nav-item[aria-current="page"] .tt-icon-plate {
     transition: none;

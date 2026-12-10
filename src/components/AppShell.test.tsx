@@ -17,7 +17,7 @@ vi.mock('../hooks/useUniversalQuickAdd', () => ({
 }))
 vi.mock('./GlobalMoneyActionHost', () => ({ default: () => null }))
 vi.mock('./GlobalMoneyAction', () => ({ default: ({onAdd,disabled}:{onAdd:()=>void;disabled?:boolean}) => <button onClick={onAdd} disabled={disabled}>Quick Add</button> }))
-vi.mock('./BottomNavigation', () => ({ default: () => null }))
+vi.mock('./BottomNavigation', () => ({ default: ({onQuickAdd,quickAddAvailable}:{onQuickAdd:()=>void;quickAddAvailable?:boolean}) => <button onClick={onQuickAdd} disabled={!quickAddAvailable}>Quick Add</button> }))
 afterEach(() => { cleanup(); mocks.open.mockReset(); mocks.pageTarget=null; useStore.getState().setHomeUi({mode:'daily'}) })
 
 it('opens the shortcut once per entry, including another entry after returning to Daily', async () => {

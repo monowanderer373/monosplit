@@ -1,5 +1,15 @@
 # Tabby Tally project status
 
+## 2026-12-10 — Bottom navigation A + 2 and Quick Add keypad (local, not deployed)
+
+- **Scope.** Rebuilt the bottom navigation from the supplied A + 2 handoff and reworked the Ticket Stub Quick Add keypad. No financial calculation, RPC, schema, RLS, identity or settlement semantics changed.
+- **Navigation.** One 68px, 10px-radius, five-column paper rail with 21px icons, 10px labels, a 4px/1.08 active icon lift and a 16 × 2px underline. The centre is a 34px brick-red ticket raised 3px; a press lifts it 18px for 150ms then opens the existing Quick Add once. Rapid presses coalesce, route changes and unmount cancel the pending open, and reduced motion opens immediately. The standalone centre action remains for pages without the nav. Colours map to each theme's existing tokens.
+- **Quick Add keypad.** Ticket Stub now uses `7 8 9 ÷ / 4 5 6 × / 1 2 3 − / 0 . ⌫ + / C % = OK`, has no keypad save, keeps `=` open, and dismisses through `OK` or by pulling the grip down. `OK` returns focus to the amount. Denim & Paper keeps its original keypad and Quick Save key. Clicking the dim backdrop closes Quick Add; clicks inside the sheet do not.
+- **Quick Add composition.** With the keypad closed the Ticket sheet shrinks to its content (`max-height` 94dvh) instead of stretching to a fixed height and leaving dead space; opening the keypad restores the fixed height. `CATEGORY` and `ALL CATEGORIES ›` share one header line above the 4 × 2 stamps, the centred All Categories row is gone, and Paid with / Split with sit in one Details paper card with a dashed divider.
+- **Files.** `src/components/BottomNavigation.tsx`, `src/components/navigation/CenterActionButton.tsx`, `src/components/navigation/paper.css`, `src/components/AppShell.tsx`, `src/components/UniversalQuickAddSheet.tsx`, `src/components/quick-add-ticket-stub.css`, `src/ticket-stub-theme.css`, the affected tests and `DESIGN.md`.
+- **Verification (ROLE-BASED SINGLE AGENT).** `npm run build`, `npm run lint` and `npm test` passed (955 tests / 135 files). Checked the nav in Ticket Stub and Denim & Paper at 691 CSS px, measured the 320px rail (300px wide, 34px ticket centred, 10px labels all fit) and verified the 320px keypad fits with the OK key visible. Dragging the grip 90px closed the keypad and returned focus; rapid presses are covered by a unit test.
+- **Not verified.** Physical Honor Magic 7 Pro gesture-bar/keyboard behaviour, and a clean 320px screenshot (the in-app browser's resize composited stale frames); measurements and rendered elements were used instead. Nothing was committed or deployed.
+
 ## 2026-12-10 — Ticket Stub whole-app theme + travel mode (published)
 
 - **Released.** PR #76 squash-merged to `main` at `4e1e16f`. It contains the gated whole-app Ticket Stub layer, the travel-mode deep pass, the Quick Add accessibility pass and body scroll lock, the role-based environment commit, and the design/work-log records.

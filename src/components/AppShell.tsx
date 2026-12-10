@@ -151,10 +151,14 @@ function ShellContents() {
       <Outlet />
       {showNavigation ? (
         <>
-          <BottomNavigation />
+          <BottomNavigation
+            onQuickAdd={openGlobalAdd}
+            quickAddOpen={Boolean(quickAdd.action)}
+            quickAddAvailable={!targetPending}
+          />
         </>
       ) : null}
-      {authUser?.participantId && !recordsPage && !profileSubpage && !tripDatesPage ? <GlobalMoneyAction onAdd={openGlobalAdd} composerOpen={Boolean(quickAdd.action)} disabled={targetPending} standalone={!showNavigation} /> : null}
+      {authUser?.participantId && !showNavigation && !recordsPage && !profileSubpage && !tripDatesPage ? <GlobalMoneyAction onAdd={openGlobalAdd} composerOpen={Boolean(quickAdd.action)} disabled={targetPending} standalone /> : null}
       <GlobalMoneyActionHost />
       {restoringEditor&&restoringEditor.owner===authUser?.participantId?<Suspense fallback={<RecoveringTripEditor/>}><RestoredTripExpenseEditor key={restoringEditor.owner+':'+restoringEditor.id} expenseId={restoringEditor.id} onExit={()=>setRestoringEditor(null)}/></Suspense>:null}
       {quickAdd.feedback ? (
