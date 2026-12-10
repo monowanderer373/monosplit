@@ -42,3 +42,17 @@ MATT_POCOCK_SKILLS_GUIDE.md
 # Local Python installer validation bytecode
 __pycache__/
 *.pyc
+
+# Third-party agent skills: installed locally, not redistributed from this repo.
+# Licence texts for redistribution are not all in place; see
+# docs/agents/skill-inventory.md. Project-authored skills such as
+# .cursor/skills/monosplit-context/ stay tracked on purpose.
+.cursor/skills/impeccable/
+.cursor/skills/ui-ux-pro-max/
+.cursor/skills/emil-design-eng/
+.cursor/skills/emil-animate/
+.cursor/skills/web-design-guidelines/
+.cursor/skills/supabase-postgres-best-practices/
+.cursor/skills/systematic-debugging/
+.cursor/skills/verification-before-completion/
+.cursor/skills/react-best-practices/

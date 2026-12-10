@@ -71,25 +71,25 @@ export default function LoginPage() {
 
   return (
     <main
-      className="flex min-h-dvh flex-col items-center justify-center px-4 py-10"
+      className="tt-auth flex min-h-dvh flex-col items-center justify-center px-4 py-10"
       style={{ background: 'var(--ms-bg, #f4f0e8)' }}
     >
       {/* Logo + title */}
       <div className="mb-8 flex flex-col items-center gap-3 text-center">
         <div
-          className="flex h-16 w-16 items-center justify-center rounded-2xl text-3xl shadow-md"
+          className="tt-auth-logo flex h-16 w-16 items-center justify-center rounded-2xl text-3xl shadow-md"
           style={{ background: 'var(--ms-accent, #d9782d)', color: '#fffaf3' }}
         >
           T
         </div>
         <h1
-          className="text-3xl font-bold uppercase tracking-widest"
+          className="tt-auth-title text-3xl font-bold uppercase tracking-widest"
           style={{ color: 'var(--ms-text, #2c2520)', fontFamily: "'Departure Mono', monospace" }}
         >
           TabbyTally
         </h1>
         <p
-          className="text-xs uppercase tracking-widest"
+          className="tt-auth-tagline text-xs uppercase tracking-widest"
           style={{ color: 'var(--ms-text-secondary, #6b6058)', fontFamily: "'Departure Mono', monospace" }}
         >
           {t('auth.loginTagline')}
@@ -98,7 +98,7 @@ export default function LoginPage() {
 
       {/* Login card */}
       <div
-        className="w-full max-w-sm rounded-2xl border p-6 shadow-lg"
+        className="tt-auth-card w-full max-w-sm rounded-2xl border p-6 shadow-lg"
         style={{
           background: 'var(--ms-surface, #faf8f4)',
           borderColor: 'var(--ms-border, #d8d0c4)',

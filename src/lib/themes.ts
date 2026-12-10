@@ -63,7 +63,7 @@ export const THEMES: ThemeDefinition[] = [
   {
     id: 'ticket-stub',
     name: 'Ticket Stub',
-    description: 'Cream ticket stock, cobalt ink and a coral stamp. Quick Add only for now.',
+    description: 'Cream ticket stock, cobalt ink and a coral stamp for the whole app.',
     font: 'Instrument Sans',
     preview: {
       bg: '#F2EADF',

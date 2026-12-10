@@ -88,7 +88,7 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <main className="ms-page flex min-h-dvh items-center justify-center pb-8">
+      <main className="tt-auth ms-page flex min-h-dvh items-center justify-center pb-8">
         <div className="w-full max-w-sm">
           <div className="ms-card-soft space-y-4 p-5 text-center">
             <div className="text-3xl">✉️</div>
@@ -106,10 +106,10 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="ms-page flex min-h-dvh items-center justify-center pb-8">
+    <main className="tt-auth ms-page flex min-h-dvh items-center justify-center pb-8">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <h1 className="text-2xl font-bold text-[var(--ms-text)]">TabbyTally</h1>
+          <h1 className="tt-auth-title text-2xl font-bold text-[var(--ms-text)]">TabbyTally</h1>
           <p className="mt-1 text-sm text-[var(--ms-text-secondary)]">{t('auth.signUpTitle')}</p>
         </div>
 
